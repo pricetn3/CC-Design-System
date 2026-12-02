@@ -451,7 +451,7 @@
         <li><strong>Same results, new order</strong> (re-sorting, refreshing): keep the rows on screen at full strength and add <code>cc-table-progress</code>, a thin bar under the header, inside a <code>cc-table-loading</code> wrapper. Don't fade the rows: they're still correct, and fading drops text below 4.5:1.</li>
         <li><strong>More rows</strong> (scrolling down): <code>cc-table-more</code> under the last row, with a <code>cc-spinner</code> and "Loading more records…".</li>
       </ul>
-      <p>For all three, set <code>aria-busy="true"</code> on the table while it loads and announce "Loading records", then the result ("25 records"), in a <code>role="status"</code> live region (WCAG 4.1.3). The skeletons, bar and spinner are <code>aria-hidden</code>. Only show an indicator after a short delay (300ms–1s) so quick loads don't flicker. Motion stops for reduced-motion users.</p>
+      <p>For all three, set <code>aria-busy="true"</code> on the table while it loads and announce "Loading records", then the result ("25 records"), in a <code>role="status"</code> live region (WCAG 4.1.3). The skeletons, bar and spinner are <code>aria-hidden</code>. Wait 400ms before showing any indicator (until then the previous rows stay as they are), and once one shows, keep it at least 400ms, so quick loads never flash. Motion stops for reduced-motion users.</p>
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:var(--space-6);">
         <div>
           <p style="margin:0 0 var(--space-2); font:var(--fw-semibold) var(--text-sm-size)/var(--text-sm-lh) var(--font-body); color:var(--gray-900);">New results: skeleton rows</p>
