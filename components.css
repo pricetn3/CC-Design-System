@@ -65,10 +65,16 @@
 .cc-btn--secondary:hover > svg, .cc-btn--secondary:hover > .lucide,
 .cc-btn--tertiary:hover > svg, .cc-btn--tertiary:hover > .lucide { color: var(--gray-500); }
 
+/* Disabled (Untitled UI, matches Figma 2026-12-02): every variant gets a 1px gray-200 edge, the xs shadow, a gray-400 label and gray-300 icons.
+   Filled buttons (primary, destructive) turn gray-100; outline buttons (secondary, destructive secondary) stay white; tertiary stays clear with no edge.
+   Disabled controls are exempt from text contrast (WCAG 1.4.3). Prefer aria-disabled when people need to reach it and hear why. */
 .cc-btn:disabled,
-.cc-btn[aria-disabled="true"] { background: var(--gray-100); color: var(--gray-400); box-shadow: none; cursor: not-allowed; pointer-events: none; }
+.cc-btn[aria-disabled="true"] { background: var(--gray-100); color: var(--gray-400); box-shadow: var(--shadow-xs), inset 0 0 0 1px var(--gray-200); cursor: not-allowed; pointer-events: none; }
+.cc-btn--secondary:disabled, .cc-btn--secondary[aria-disabled="true"],
+.cc-btn--destructive-secondary:disabled, .cc-btn--destructive-secondary[aria-disabled="true"] { background: var(--bg-primary); }
+.cc-btn--tertiary:disabled, .cc-btn--tertiary[aria-disabled="true"] { background: transparent; box-shadow: none; }
 .cc-btn:disabled > svg, .cc-btn:disabled > .lucide,
-.cc-btn[aria-disabled="true"] > svg, .cc-btn[aria-disabled="true"] > .lucide { color: currentColor; }
+.cc-btn[aria-disabled="true"] > svg, .cc-btn[aria-disabled="true"] > .lucide { color: var(--gray-300); }
 /* A button turned off with aria-disabled can still take keyboard focus, so it keeps the focus ring (WCAG 2.4.7). */
 .cc-btn[aria-disabled="true"]:focus-visible { box-shadow: var(--ring-focus); }
 
