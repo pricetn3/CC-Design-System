@@ -684,3 +684,27 @@ th:first-child > .cc-th-sort { padding-left: var(--space-5); }
 /* Sorted: both chevrons stay in place; the active one is gray-700, the other drops to gray-300. aria-sort on the th carries the state for assistive tech. (The __up/__down arrow svgs are no longer shown.) */
 .cc-th-sort.is-asc .cc-th-sort__both, .cc-th-sort.is-desc .cc-th-sort__both { display: block; opacity: 1; }
 .cc-th-sort.is-asc .cc-th-sort__both path:first-child, .cc-th-sort.is-desc .cc-th-sort__both path:last-child { stroke: var(--gray-300); }
+
+/* Table loading: one pattern per job (added 2026-12-01).
+   1. New results (first load, new search, filter or organization): skeleton rows. The old rows are about to be wrong, so they go;
+      the skeleton keeps the table's real columns and full height so nothing jumps (CLS). .cc-skel inside each td.
+   2. Same results, new order or a refresh (re-sort): keep the rows on screen at full strength and show .cc-table-progress, a thin bar
+      under the header. Rows are not faded: they're still correct and readable, and fading would drop text under 4.5:1 (WCAG 1.4.3).
+   3. More rows (scrolling down, lazy loading): .cc-table-more under the last row, a spinner plus "Loading more records…".
+   For all three: set aria-busy="true" on the table while it loads, announce "Loading records" then the result ("25 records") in a
+   role="status" live region (WCAG 4.1.3), keep the bar and skeletons aria-hidden, and only show an indicator if loading takes longer
+   than a short delay (300ms–1s) so quick loads don't flicker. Motion stops for prefers-reduced-motion. */
+@keyframes cc-skel { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+.cc-skel { display: block; max-width: 100%; height: 12px; border-radius: var(--radius-full); background: linear-gradient(90deg, var(--gray-100) 25%, var(--gray-200) 37%, var(--gray-100) 63%); background-size: 400% 100%; animation: cc-skel 1.4s ease infinite; }
+.cc-skel--title { height: 16px; }
+.cc-table-loading { position: relative; }
+@keyframes cc-progress { 0% { left: -40%; } 100% { left: 100%; } }
+.cc-table-progress { position: absolute; top: 0; left: 0; right: 0; z-index: 2; height: 3px; overflow: hidden; background: var(--blue-100); pointer-events: none; }
+.cc-table-progress::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; background: var(--blue-600); animation: cc-progress 1.1s ease-in-out infinite; }
+.cc-table-more { display: flex; align-items: center; justify-content: center; gap: var(--space-2); padding: var(--space-3) var(--space-5); font: var(--fw-regular) var(--text-sm-size)/var(--text-sm-lh) var(--font-body); color: var(--gray-600); }
+@keyframes cc-spin { to { transform: rotate(360deg); } }
+.cc-spinner { box-sizing: border-box; display: inline-block; flex-shrink: 0; width: 16px; height: 16px; border: 2px solid var(--gray-200); border-top-color: var(--blue-600); border-radius: var(--radius-full); animation: cc-spin .8s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .cc-skel, .cc-spinner { animation: none; }
+  .cc-table-progress::after { animation: none; left: 0; width: 100%; }
+}

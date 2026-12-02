@@ -134,6 +134,7 @@
     <a href="#dropdowns">Dropdowns</a>
     <a href="#filter-bar">Filter bar</a>
     <a href="#table-sort">Sortable table headers</a>
+    <a href="#table-loading">Table loading</a>
     <a href="#inputs">Inputs</a>
     <a href="#option-cards">Option cards</a>
     <a href="#switch">Switch</a>
@@ -439,6 +440,51 @@
       <p>Every column people would order by is sortable. The header text is a button: click sorts ascending, again descending, a third time goes back to the default order. Hover shows an up-and-down chevron (always shown on touch screens); a sorted column keeps both chevrons in place, darkens the one for its direction (up = ascending, down = descending), fades the other, and darkens its text. Put <code>aria-sort</code> on the <code>th</code> (WCAG 4.1.2). Actions, checkboxes and long free-text columns are not sortable.</p>
       <div class="sg-panel" style="padding:0;">
         <table style="width:100%; border-collapse:collapse;"><thead><tr style="background:var(--gray-50);"><th aria-sort="descending" style="text-align:left; border-bottom:1px solid var(--gray-200);"><button type="button" class="cc-th-sort is-desc">Order placed<span class="cc-th-sort__icon" aria-hidden="true"><svg class="cc-th-sort__both" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg><svg class="cc-th-sort__up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg><svg class="cc-th-sort__down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></span></button></th><th aria-sort="none" style="text-align:left; border-bottom:1px solid var(--gray-200);"><button type="button" class="cc-th-sort">Organization<span class="cc-th-sort__icon" aria-hidden="true"><svg class="cc-th-sort__both" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg><svg class="cc-th-sort__up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg><svg class="cc-th-sort__down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></span></button></th><th aria-sort="none" style="text-align:left; border-bottom:1px solid var(--gray-200);"><button type="button" class="cc-th-sort">Status<span class="cc-th-sort__icon" aria-hidden="true"><svg class="cc-th-sort__both" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg><svg class="cc-th-sort__up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg><svg class="cc-th-sort__down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></span></button></th><th style="text-align:left; padding:var(--space-2_5) var(--space-3); border-bottom:1px solid var(--gray-200); font:var(--fw-medium) var(--text-xs-size)/var(--text-xs-lh) var(--font-body); color:var(--gray-600);">Actions</th></tr></thead><tbody><tr><td style="padding:var(--space-3) var(--space-5);">23 Nov 2026</td><td style="padding:var(--space-3);">CFA Institute</td><td style="padding:var(--space-3);"><span class="cc-badge cc-badge--warning">Pending</span></td><td style="padding:var(--space-3);">—</td></tr></tbody></table>
+      </div>
+    </section>
+
+    <section id="table-loading" data-sg-code>
+      <h2>Table loading</h2>
+      <p>Tables use one loading pattern per job, so content never jumps and people only see records that are still correct.</p>
+      <ul style="margin:0 0 var(--space-4); padding-left:var(--space-5); font:var(--fw-regular) var(--text-sm-size)/var(--text-sm-lh) var(--font-body); color:var(--fg-secondary);">
+        <li><strong>New results</strong> (first load, a new search, filter or organization): skeleton rows replace the old rows, which are about to be wrong. Keep the real column headers and the table's full height. Put a <code>cc-skel</code> in each cell with varied widths.</li>
+        <li><strong>Same results, new order</strong> (re-sorting, refreshing): keep the rows on screen at full strength and add <code>cc-table-progress</code>, a thin bar under the header, inside a <code>cc-table-loading</code> wrapper. Don't fade the rows: they're still correct, and fading drops text below 4.5:1.</li>
+        <li><strong>More rows</strong> (scrolling down): <code>cc-table-more</code> under the last row, with a <code>cc-spinner</code> and "Loading more records…".</li>
+      </ul>
+      <p>For all three, set <code>aria-busy="true"</code> on the table while it loads and announce "Loading records", then the result ("25 records"), in a <code>role="status"</code> live region (WCAG 4.1.3). The skeletons, bar and spinner are <code>aria-hidden</code>. Only show an indicator after a short delay (300ms–1s) so quick loads don't flicker. Motion stops for reduced-motion users.</p>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:var(--space-6);">
+        <div>
+          <p style="margin:0 0 var(--space-2); font:var(--fw-semibold) var(--text-sm-size)/var(--text-sm-lh) var(--font-body); color:var(--gray-900);">New results: skeleton rows</p>
+          <div class="sg-panel" style="padding:0; overflow:hidden;">
+            <table aria-busy="true" style="width:100%; border-collapse:collapse;"><thead><tr style="background:var(--gray-50);"><th style="text-align:left; padding:12px 16px; font:var(--fw-medium) 12px/18px var(--font-body); color:var(--gray-600); border-bottom:1px solid var(--gray-200);">Student name</th><th style="text-align:left; padding:12px 16px; font:var(--fw-medium) 12px/18px var(--font-body); color:var(--gray-600); border-bottom:1px solid var(--gray-200);">Credential</th></tr></thead>
+              <tbody aria-hidden="true">
+                <tr><td style="padding:16px; border-bottom:1px solid var(--gray-200);"><span class="cc-skel" style="width:70%;"></span></td><td style="padding:16px; border-bottom:1px solid var(--gray-200);"><span class="cc-skel" style="width:55%;"></span></td></tr>
+                <tr><td style="padding:16px; border-bottom:1px solid var(--gray-200);"><span class="cc-skel" style="width:52%;"></span></td><td style="padding:16px; border-bottom:1px solid var(--gray-200);"><span class="cc-skel" style="width:80%;"></span></td></tr>
+                <tr><td style="padding:16px;"><span class="cc-skel" style="width:64%;"></span></td><td style="padding:16px;"><span class="cc-skel" style="width:46%;"></span></td></tr>
+              </tbody></table>
+          </div>
+        </div>
+        <div>
+          <p style="margin:0 0 var(--space-2); font:var(--fw-semibold) var(--text-sm-size)/var(--text-sm-lh) var(--font-body); color:var(--gray-900);">Same results, new order: progress bar</p>
+          <div class="sg-panel" style="padding:0; overflow:hidden;">
+            <table aria-busy="true" style="width:100%; border-collapse:collapse;"><thead><tr style="background:var(--gray-50);"><th style="text-align:left; padding:12px 16px; font:var(--fw-medium) 12px/18px var(--font-body); color:var(--gray-600); border-bottom:1px solid var(--gray-200);">Student name</th><th style="text-align:left; padding:12px 16px; font:var(--fw-medium) 12px/18px var(--font-body); color:var(--gray-600); border-bottom:1px solid var(--gray-200);">Credential</th></tr></thead>
+              <tbody class="cc-table-loading"><tr><td colspan="2" style="padding:0; border:0; height:0; position:relative;"><div class="cc-table-progress" aria-hidden="true"></div></td></tr>
+                <tr><td style="padding:14px 16px; border-bottom:1px solid var(--gray-200); font:var(--fw-regular) 14px/20px var(--font-body); color:var(--gray-700);">Aaliyah Patel</td><td style="padding:14px 16px; border-bottom:1px solid var(--gray-200); font:var(--fw-regular) 14px/20px var(--font-body); color:var(--gray-700);">Bachelor of Arts</td></tr>
+                <tr><td style="padding:14px 16px; border-bottom:1px solid var(--gray-200); font:var(--fw-regular) 14px/20px var(--font-body); color:var(--gray-700);">Diego Osei</td><td style="padding:14px 16px; border-bottom:1px solid var(--gray-200); font:var(--fw-regular) 14px/20px var(--font-body); color:var(--gray-700);">Associate of Applied Science</td></tr>
+                <tr><td style="padding:14px 16px; font:var(--fw-regular) 14px/20px var(--font-body); color:var(--gray-700);">Ethan Fischer</td><td style="padding:14px 16px; font:var(--fw-regular) 14px/20px var(--font-body); color:var(--gray-700);">Master of Public Policy</td></tr>
+              </tbody></table>
+          </div>
+        </div>
+        <div>
+          <p style="margin:0 0 var(--space-2); font:var(--fw-semibold) var(--text-sm-size)/var(--text-sm-lh) var(--font-body); color:var(--gray-900);">More rows: spinner under the last row</p>
+          <div class="sg-panel" style="padding:0; overflow:hidden;">
+            <table style="width:100%; border-collapse:collapse;"><tbody>
+                <tr><td style="padding:14px 16px; border-bottom:1px solid var(--gray-200); font:var(--fw-regular) 14px/20px var(--font-body); color:var(--gray-700);">Felix Hughes</td><td style="padding:14px 16px; border-bottom:1px solid var(--gray-200); font:var(--fw-regular) 14px/20px var(--font-body); color:var(--gray-700);">Master of Public Policy</td></tr>
+                <tr><td style="padding:14px 16px; border-bottom:1px solid var(--gray-200); font:var(--fw-regular) 14px/20px var(--font-body); color:var(--gray-700);">Hassan Reyes</td><td style="padding:14px 16px; border-bottom:1px solid var(--gray-200); font:var(--fw-regular) 14px/20px var(--font-body); color:var(--gray-700);">Bachelor of Arts</td></tr>
+              </tbody></table>
+            <div class="cc-table-more" role="status"><span class="cc-spinner" aria-hidden="true"></span>Loading more records…</div>
+          </div>
+        </div>
       </div>
     </section>
 
