@@ -109,6 +109,8 @@
   .sg-tokens code { white-space: nowrap; }
   .sg-tokens caption { text-align: left; padding: 0 0 var(--space-1_5); font: var(--fw-semibold) var(--text-sm-size)/var(--text-sm-lh) var(--font-body); color: var(--gray-700); }
   .sg-tokens th[scope="row"] { color: var(--gray-700); font-weight: var(--fw-medium); white-space: nowrap; }
+  #accessibility table.sg-spec { margin-bottom: var(--space-4); }
+  #accessibility ol, #accessibility ul { padding-left: var(--space-5); }
   .sg-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>
 </head>
@@ -117,6 +119,7 @@
   <nav class="sg-nav" aria-label="Style guide sections">
     <div class="sg-brand"><span class="sg-brand__mark">CC</span>Credential Connections</div>
     <div class="sg-nav__group">Foundations</div>
+    <a href="#accessibility">Accessibility</a>
     <a href="#color">Color</a>
     <a href="#elevation">Elevation</a>
     <a href="#radius">Radius</a>
@@ -161,9 +164,371 @@
         <span class="cc-badge cc-badge--brand" id="sg-token-count">Tokens</span>
         <span class="cc-badge">Foundation: Untitled UI</span>
         <span class="cc-badge">Typeface: Inter</span>
-        <span class="cc-badge cc-badge--success">Standard: WCAG 2.2 AA</span>
+        <a class="cc-badge cc-badge--success" href="#accessibility">Standard: WCAG 2.2 AA</a>
       </div>
     </header>
+
+<section id="accessibility">
+      <h2>Accessibility</h2>
+<p>Every CC product (CC Platform internal and external, the Student Store and CC emails) aims for <strong>WCAG 2.2 Level AA</strong>. This page covers the rules, the tokens that meet them and what to check before handoff. In the master design system, each component page also has its own <strong>Accessibility (WCAG 2.2 AA)</strong> section with keyboard behavior, screen reader markup and an accessible code example.</p>
+<h3 class="cc-h3" style="margin-top:var(--space-6)">What the system handles for you</h3>
+<p>Load <code>tokens.css</code> and <code>components.css</code> and these come built in:</p>
+<table class="sg-spec">
+<thead>
+<tr>
+<th>Built in</th>
+<th>How</th>
+<th>WCAG</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Visible focus on every control</td>
+<td><code>--ring-focus</code> (2px <code>--blue-400</code>, 3.82:1) on buttons, links, cards, checkboxes, radios, switches, tabs and rows; fields get a 2px <code>--blue-600</code> ring (5.46:1)</td>
+<td>2.4.7, 1.4.11</td>
+</tr>
+<tr>
+<td>Focus in Windows High Contrast</td>
+<td>Every <code>cc-</code> control also gets a real outline in forced-colors mode, where box-shadow rings disappear</td>
+<td>2.4.7</td>
+</tr>
+<tr>
+<td>Targets 24px or larger</td>
+<td>The smallest button and icon button is 32px; checkbox and radio rows are at least 24px tall</td>
+<td>2.5.8</td>
+</tr>
+<tr>
+<td>Control edges that pass 3:1</td>
+<td><code>--border-input</code> (3.17:1 on white) on text fields, checkboxes, radios and the off switch</td>
+<td>1.4.11</td>
+</tr>
+<tr>
+<td>Reduced motion</td>
+<td>Every <code>cc-</code> transition and animation stops for <code>prefers-reduced-motion: reduce</code></td>
+<td>2.3.3 (best practice)</td>
+</tr>
+<tr>
+<td>Reflow at 320px</td>
+<td>Dialogs, settings rows, toasts, filter bars and menus stack or shrink to fit the screen</td>
+<td>1.4.10</td>
+</tr>
+<tr>
+<td>Screen-reader-only text</td>
+<td><code>cc-sr-only</code> hides text visually but keeps it for screen readers</td>
+<td>1.3.1, 4.1.2</td>
+</tr>
+<tr>
+<td>Skip link</td>
+<td><code>cc-skip-link</code> shows on focus at the top left of the page</td>
+<td>2.4.1</td>
+</tr>
+<tr>
+<td>Sticky header offset</td>
+<td>Set <code>--cc-sticky-offset</code> to the header height so focused items scroll clear of it</td>
+<td>2.4.11</td>
+</tr>
+</tbody>
+</table>
+<p>You still provide labels, names, headings, alt text, error messages, focus management and live-region announcements. Each component lists what it needs under <strong>What you provide</strong>.</p>
+<h3 class="cc-h3" style="margin-top:var(--space-6)">Color and contrast</h3>
+<table class="sg-spec">
+<thead>
+<tr>
+<th>Rule</th>
+<th>Minimum</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Body text, labels, placeholders</td>
+<td>4.5:1 (1.4.3)</td>
+<td><code>--gray-900</code> 16.88:1, <code>--gray-700</code> 9.46:1, <code>--gray-600</code> 7.14:1, <code>--gray-500</code> 4.56:1 on white</td>
+</tr>
+<tr>
+<td>Large text (24px+, or 18.66px+ bold)</td>
+<td>3:1</td>
+<td>Any text token above</td>
+</tr>
+<tr>
+<td>Icons that carry meaning, focus rings, control edges, selected states</td>
+<td>3:1 (1.4.11)</td>
+<td><code>--border-input</code> 3.17:1, <code>--blue-400</code> 3.82:1, <code>--blue-600</code> 5.46:1, <code>--error-500</code> 3.76:1</td>
+</tr>
+<tr>
+<td>Disabled controls, decorative icons, logos</td>
+<td>Exempt</td>
+<td><code>--gray-400</code>, <code>--gray-300</code></td>
+</tr>
+</tbody>
+</table>
+<h3 class="cc-h3" style="margin-top:var(--space-6)">Safe pairs</h3>
+<table class="sg-spec">
+<thead>
+<tr>
+<th>Text</th>
+<th>Background</th>
+<th>Ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--gray-500</code> (<code>--fg-tertiary</code>)</td>
+<td>white</td>
+<td>4.56:1, white only</td>
+</tr>
+<tr>
+<td><code>--gray-500</code></td>
+<td><code>--gray-50</code></td>
+<td>4.37:1, <strong>fails</strong>: use <code>--gray-600</code> (6.84:1)</td>
+</tr>
+<tr>
+<td><code>--gray-400</code></td>
+<td>white</td>
+<td>2.47:1, <strong>fails</strong>: disabled text only</td>
+</tr>
+<tr>
+<td>white</td>
+<td><code>--blue-600</code></td>
+<td>5.46:1</td>
+</tr>
+<tr>
+<td>white</td>
+<td><code>--error-700</code></td>
+<td>6.57:1</td>
+</tr>
+<tr>
+<td><code>--error-700</code></td>
+<td>white</td>
+<td>6.57:1</td>
+</tr>
+<tr>
+<td><code>--error-500</code></td>
+<td>white</td>
+<td>3.76:1, borders and large icons only, never text</td>
+</tr>
+<tr>
+<td><code>--success-700</code></td>
+<td><code>--success-50</code></td>
+<td>5.40:1</td>
+</tr>
+<tr>
+<td><code>--warning-700</code></td>
+<td><code>--warning-50</code></td>
+<td>5.20:1</td>
+</tr>
+<tr>
+<td><code>--blue-800</code></td>
+<td><code>--blue-50</code></td>
+<td>7.83:1</td>
+</tr>
+<tr>
+<td><code>--border-input</code></td>
+<td><code>--gray-100</code></td>
+<td>2.91:1, <strong>fails</strong>: never put fields on gray-100</td>
+</tr>
+</tbody>
+</table>
+<h3 class="cc-h3" style="margin-top:var(--space-6)">Don't rely on color alone (1.4.1)</h3>
+<ul>
+<li>Status always has a word: a badge says "On hold", not just red.</li>
+<li>Errors have text under the field, not just a red edge.</li>
+<li>Links inside sentences are underlined (<code>cc-link cc-link--inline</code>).</li>
+<li>Selected states add a check, a fill, a line or a heavier weight, not only a color change.</li>
+<li>Charts use labels or patterns as well as color.</li>
+</ul>
+<h3 class="cc-h3" style="margin-top:var(--space-6)">Keyboard (2.1.1, 2.1.2, 2.4.3)</h3>
+<ul>
+<li>Everything a mouse can do, a keyboard can do. Use real <code>&lt;button&gt;</code>, <code>&lt;a href&gt;</code>, <code>&lt;input&gt;</code> and <code>&lt;select&gt;</code>-style patterns, never a clickable <code>&lt;div&gt;</code>.</li>
+<li>Tab order follows the visual order: left to right, top to bottom. Don't use a positive <code>tabindex</code>.</li>
+<li>Nothing traps focus except an open modal dialog, which keeps focus inside until it closes and then returns focus to the control that opened it.</li>
+<li>Esc closes menus, popovers, tooltips and dialogs.</li>
+</ul>
+<table class="sg-spec">
+<thead>
+<tr>
+<th>Component</th>
+<th>Keys</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Button, link</td>
+<td>Enter (button: Enter or Space)</td>
+</tr>
+<tr>
+<td>Checkbox, switch</td>
+<td>Space</td>
+</tr>
+<tr>
+<td>Radio group, option cards</td>
+<td>Arrow keys move and select; one Tab stop for the group</td>
+</tr>
+<tr>
+<td>Dropdown, menu</td>
+<td>Enter/Space/Down opens; arrows move; Home/End; Enter picks; Esc closes</td>
+</tr>
+<tr>
+<td>Underline tabs (<code>tablist</code>)</td>
+<td>Left/Right move, Home/End; Tab goes into the panel</td>
+</tr>
+<tr>
+<td>Segmented tabs (buttons)</td>
+<td>Tab between buttons; Enter/Space switches</td>
+</tr>
+<tr>
+<td>Calendar</td>
+<td>Arrows by day and week; Page Up/Down by month; Enter picks; Esc closes</td>
+</tr>
+<tr>
+<td>Dialog</td>
+<td>Tab cycles inside; Esc closes (session timeout: Esc = Stay logged in)</td>
+</tr>
+<tr>
+<td>Data table</td>
+<td>Tab reaches sort buttons and row actions; the scroll area is focusable</td>
+</tr>
+</tbody>
+</table>
+<h3 class="cc-h3" style="margin-top:var(--space-6)">Focus (2.4.7, 2.4.11)</h3>
+<ul>
+<li>Never remove focus styles. <code>outline: none</code> is only allowed when <code>--ring-focus</code> or the field ring replaces it.</li>
+<li>Use <code>:focus-visible</code> so the ring shows for keyboard users and not on mouse clicks.</li>
+<li>Focus must not be hidden behind the sticky header, a toast or the cookie banner (2.4.11, new in 2.2). Set <code>--cc-sticky-offset</code>, and keep toasts below the header with <code>--cc-toast-top</code>.</li>
+<li>When content changes, move focus on purpose: into a dialog when it opens, back to the trigger when it closes, to the page heading after a route change, and to the first error after a failed submit.</li>
+</ul>
+<h3 class="cc-h3" style="margin-top:var(--space-6)">Target size (2.5.8)</h3>
+<ul>
+<li>Every target is at least 24×24px, or has 24px of space around it. CC goes further: 32px for xs buttons, 40px for fields, 44px for header and touch-first icon buttons.</li>
+<li>Inline text links are exempt, but keep 8px between stacked links.</li>
+<li>Make the whole label clickable for checkboxes, radios and switches.</li>
+</ul>
+<h3 class="cc-h3" style="margin-top:var(--space-6)">Forms and errors</h3>
+<table class="sg-spec">
+<thead>
+<tr>
+<th>Rule</th>
+<th>WCAG</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every field has a visible label</td>
+<td>3.3.2, 1.3.1</td>
+<td><code>&lt;label for&gt;</code> tied to the field's <code>id</code>; placeholders are examples, never the label</td>
+</tr>
+<tr>
+<td>The accessible name includes the visible label</td>
+<td>2.5.3</td>
+<td>Don't add an <code>aria-label</code> that changes the words people see</td>
+</tr>
+<tr>
+<td>Fill-in help</td>
+<td>1.3.5</td>
+<td><code>autocomplete</code> on personal fields: <code>name</code>, <code>email</code>, <code>tel</code>, <code>street-address</code>, <code>postal-code</code>, <code>one-time-code</code></td>
+</tr>
+<tr>
+<td>Say what's wrong and how to fix it</td>
+<td>3.3.1, 3.3.3</td>
+<td><code>aria-invalid="true"</code> plus a <code>cc-hint cc-hint--error</code> linked by <code>aria-describedby</code>: "Enter a 5-digit ZIP code."</td>
+</tr>
+<tr>
+<td>After a failed submit</td>
+<td>3.3.1</td>
+<td>Move focus to the first field with an error, or to an error summary listing each error as a link</td>
+</tr>
+<tr>
+<td>Don't ask twice</td>
+<td>3.3.7</td>
+<td>Prefill info people already gave in the same flow (for example, shipping address → billing address with "Same as shipping")</td>
+</tr>
+<tr>
+<td>Sign-in without a memory test</td>
+<td>3.3.8</td>
+<td>Allow paste and password managers; code boxes accept a pasted code and <code>autocomplete="one-time-code"</code></td>
+</tr>
+<tr>
+<td>Orders and payments</td>
+<td>3.3.4</td>
+<td>Show a review step before Place order, and let people go back and edit</td>
+</tr>
+<tr>
+<td>No surprise changes</td>
+<td>3.2.2</td>
+<td>Changing a field never submits or navigates on its own unless the hint says so (code entry does)</td>
+</tr>
+<tr>
+<td>Required fields</td>
+<td>3.3.2</td>
+<td>Mark them in the label text and with <code>required</code></td>
+</tr>
+</tbody>
+</table>
+<h3 class="cc-h3" style="margin-top:var(--space-6)">Structure and screen readers</h3>
+<ul>
+<li><strong>Page title</strong> (2.4.2): unique and specific, such as "Orders · Harvard University · Credential Connections".</li>
+<li><strong>Language</strong> (3.1.1): <code>&lt;html lang="en"&gt;</code>.</li>
+<li><strong>Landmarks</strong> (1.3.1): <code>&lt;header&gt;</code>, <code>&lt;nav aria-label="Main"&gt;</code>, <code>&lt;main id="main"&gt;</code>, <code>&lt;footer&gt;</code>. Add the skip link as the first item on the page.</li>
+<li><strong>Headings</strong> (1.3.1, 2.4.6): one <code>&lt;h1&gt;</code> per page, then <code>&lt;h2&gt;</code> and <code>&lt;h3&gt;</code> in order. Pick the level by structure and the size with the type classes.</li>
+<li><strong>Current page</strong> (1.3.1): <code>aria-current="page"</code> on the active side nav item.</li>
+<li><strong>Names</strong> (4.1.2): every icon button has an <code>aria-label</code> that names the action and its object: "More actions for CC-2026-04-0421".</li>
+<li><strong>Decorative images and icons</strong> (1.1.1): <code>aria-hidden="true"</code> on the icon, or <code>alt=""</code> on the image. Meaningful images get alt text that says what they show.</li>
+<li><strong>Status messages</strong> (4.1.3): toasts, "Saved", result counts and loading states go in a live region (<code>role="status"</code> or <code>aria-live</code>) so they're announced without moving focus.</li>
+</ul>
+<h3 class="cc-h3" style="margin-top:var(--space-6)">Content on hover or focus (1.4.13)</h3>
+<ul>
+<li>Tooltips show on hover and on keyboard focus, stay open while the pointer is over them, and close with Esc.</li>
+<li>Anything with more than a short label is a toggletip that opens on press.</li>
+<li>Never put the only copy of important information in a tooltip.</li>
+</ul>
+<h3 class="cc-h3" style="margin-top:var(--space-6)">Motion and time</h3>
+<ul>
+<li><strong>Reduced motion:</strong> the system stops transitions and animations for <code>prefers-reduced-motion</code>. Custom animations need the same rule.</li>
+<li><strong>Nothing flashes</strong> more than 3 times a second (2.3.1).</li>
+<li><strong>Moving content</strong> that runs more than 5 seconds next to other content can be paused (2.2.2). Loading indicators are fine; a carousel isn't.</li>
+<li><strong>Time limits</strong> (2.2.1): sessions warn 5 minutes before they end with the session timeout dialog. Toasts with an action never time out.</li>
+</ul>
+<h3 class="cc-h3" style="margin-top:var(--space-6)">Reflow, zoom and text spacing</h3>
+<ul>
+<li><strong>Reflow</strong> (1.4.10): every page works at 320px wide (400% zoom) with no side scrolling. Data tables may scroll sideways inside their own focusable region.</li>
+<li><strong>Zoom</strong> (1.4.4): text resizes to 200% without cutting off. Size text containers with <code>min-height</code>, not a fixed <code>height</code>.</li>
+<li><strong>Text spacing</strong> (1.4.12): nothing breaks when line height is 1.5, paragraph spacing 2×, letter spacing 0.12em and word spacing 0.16em.</li>
+<li><strong>Orientation</strong> (1.3.4): works in portrait and landscape.</li>
+</ul>
+<h3 class="cc-h3" style="margin-top:var(--space-6)">Pointer (2.5.1, 2.5.2, 2.5.7)</h3>
+<ul>
+<li>Actions fire on release (<code>click</code>), not on press.</li>
+<li>Anything done by dragging (reordering rows, resizing a panel, dropping a file) also has a single-click way: move up/down buttons, a width field, a Browse button.</li>
+<li>No multi-finger or path gestures without a single-tap option.</li>
+</ul>
+<h3 class="cc-h3" style="margin-top:var(--space-6)">Consistency (3.2.3, 3.2.4, 3.2.6)</h3>
+<ul>
+<li>The side nav, header and footer are in the same order on every page.</li>
+<li>The same action has the same name everywhere: "Download", not "Download" in one place and "Export" in another for the same thing.</li>
+<li>Help (the Student Store "Need help?" link, CC Platform support) is in the same spot on every page.</li>
+</ul>
+<h3 class="cc-h3" style="margin-top:var(--space-6)">Before handoff</h3>
+<p>Run through this list for every new screen and add the results to the work item:</p>
+<ol>
+<li><strong>Keyboard only:</strong> Tab through the whole page. Every control is reachable, the focus ring is visible and never hidden, the order makes sense, Esc closes overlays.</li>
+<li><strong>Zoom to 400% / 320px wide:</strong> nothing is cut off, no side scrolling outside tables.</li>
+<li><strong>Contrast:</strong> check new color pairs against the table above (or with a contrast checker).</li>
+<li><strong>Screen reader:</strong> VoiceOver (Mac, Safari) or NVDA (Windows, Chrome). Headings, landmarks, labels, errors, states and toasts are announced.</li>
+<li><strong>Automated scan:</strong> axe DevTools or Lighthouse with zero violations. Automated tools catch about a third of problems, so steps 1–4 still matter.</li>
+<li><strong>Reduced motion and forced colors:</strong> turn both on in the OS and check the screen still works.</li>
+</ol>
+<h3 class="cc-h3" style="margin-top:var(--space-6)">Annotate the design</h3>
+<p>Add these to the Figma handoff for developers:</p>
+<ul>
+<li>Heading levels (h1, h2, h3).</li>
+<li>Tab order when it isn't simply left to right, top to bottom.</li>
+<li>Accessible names for icon buttons and any <code>aria-label</code>.</li>
+<li>Where focus goes after an action (dialog open and close, delete, submit).</li>
+<li>Live-region text for toasts, counts and loading.</li>
+<li>Alt text for every meaningful image.</li>
+</ul>
+    </section>
 
     <section id="color">
       <h2>Color</h2>
