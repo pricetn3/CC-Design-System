@@ -315,7 +315,7 @@ select.cc-input:not([aria-invalid="true"]):not(:focus) { box-shadow: var(--shado
 .cc-option-group { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2); }
 .cc-option-group__legend { padding: 0; margin-bottom: var(--space-2); font: var(--fw-semibold) var(--text-sm-size)/var(--text-sm-lh) var(--font-body); color: var(--gray-900); }
 .cc-option-card {
-  display: flex; align-items: center; gap: 10px;
+  display: flex; align-items: flex-start; gap: 10px;   /* radio and end value sit on the title line, also when the meta wraps */
   min-height: 44px; box-sizing: border-box; padding: 10px 12px;
   border: 1px solid var(--border-primary); border-radius: var(--radius-xl);
   background: var(--bg-primary); cursor: pointer;
@@ -326,7 +326,7 @@ select.cc-input:not([aria-invalid="true"]):not(:focus) { box-shadow: var(--shado
 .cc-option-card:has(.cc-option-card__input:focus-visible) { box-shadow: var(--ring-focus); }
 .cc-option-card__input {
   appearance: none; -webkit-appearance: none;
-  flex-shrink: 0; width: 16px; height: 16px; margin: 0; box-sizing: border-box;
+  flex-shrink: 0; width: 16px; height: 16px; margin: 2px 0 0; box-sizing: border-box;   /* 2px centres it on the 20px title line */
   border: 1px solid var(--border-input); border-radius: var(--radius-full);   /* 3.17:1 on white, same as cc-radio */
   background: var(--bg-primary); cursor: pointer; outline: none;
 }
