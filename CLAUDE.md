@@ -11,6 +11,7 @@ The master is the **Credential Connections Design System in Claude Design**. Cha
 - `prototypes.json`: which prototype pages use this system (repos in `~/Documents/GitHub`, with file patterns). Both tools read it. Add new prototype repos here.
 - `drift-allowlist.json`: non-token colors that are allowed (partner brands, third-party buttons). Each entry has a note.
 - `tools/link_tokens.py` and `tools/drift_check.py`: see below.
+- `a11y/*.md` and `tools/build_a11y.py`: each component's **Accessibility** tab in the style guide. Every file mirrors the Accessibility part of that component's README in the master ("Built in" = what components.css already does; then Notes, Keyboard, Screen readers, Don't, Accessible code). Change the master README first, copy the text into the matching `a11y/<section-id>.md`, then run `python3 tools/build_a11y.py`. The Code tab also lists the roles and ARIA attributes in each example, so keep them in the examples.
 
 ## Accessibility standard
 Everything must meet the **most recent WCAG version at level AA**. Today that's **WCAG 2.2 AA**. When a newer WCAG version is published, adopt it, check the design system and prototypes against it, and update this note, the style guide badge, and the drift check.

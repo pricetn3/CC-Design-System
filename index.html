@@ -32,7 +32,7 @@
   .sg-nav a[aria-current="true"] { background: var(--blue-50); color: var(--blue-700); }
   .sg-nav a:focus-visible { outline: none; box-shadow: var(--ring-focus); }
 
-  main { padding: var(--space-12) var(--space-12) var(--space-24); min-width: 0; max-width: 1280px; } /* wide enough for code and state grids, close enough that the Preview / Code tabs stay near the text */
+  main { padding: var(--space-12) var(--space-12) var(--space-24); min-width: 0; max-width: 1280px; overflow-x: clip; } /* wide enough for code and state grids, close enough that the Preview / Code tabs stay near the text */
   .sg-hero h1 { margin: 0 0 var(--space-2); font: var(--fw-semibold) var(--text-display-sm-size)/var(--text-display-sm-lh) var(--font-display); letter-spacing: -0.02em; }
   .sg-hero p { margin: 0; max-width: 640px; color: var(--fg-secondary); }
   .sg-meta { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
@@ -75,6 +75,7 @@
   .sg-spec th, .sg-spec td { text-align: left; padding: var(--space-2) var(--space-3); border-top: 1px solid var(--border-secondary); vertical-align: top; }
   .sg-spec th { color: var(--fg-tertiary); font-weight: var(--fw-medium); }
   .sg-spec td:first-child code { white-space: nowrap; }
+  @media (max-width: 760px) { .sg-spec { display: block; overflow-x: auto; } } /* wide spec tables scroll inside themselves on phones instead of widening the page (1.4.10) */
 
   .sg-footer { margin-top: var(--space-16); padding-top: var(--space-6); border-top: 1px solid var(--border-primary); color: var(--fg-tertiary); font-size: var(--text-sm-size); }
 
@@ -93,6 +94,18 @@
   .sg-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: 0 0 var(--space-1); }
   .sg-head > h2 { margin: 0; }
   .sg-head > .sg-view { margin: 0; flex-shrink: 0; }
+  /* Accessibility tab: built from a11y/*.md (tools/build_a11y.py), which mirrors each component's README in the master design system */
+  .sg-a11y { display: flex; flex-direction: column; gap: var(--space-2); }
+  .sg-a11y h3 { margin: var(--space-4) 0 0; font: var(--fw-semibold) var(--text-md-size)/var(--text-md-lh) var(--font-body); color: var(--gray-900); }
+  .sg-a11y h3:first-child { margin-top: 0; }
+  .sg-a11y__sub { font-weight: var(--fw-regular); font-size: var(--text-sm-size); color: var(--fg-secondary); }
+  .sg-a11y p, .sg-a11y li { margin: 0; font: var(--fw-regular) var(--text-sm-size)/var(--text-sm-lh) var(--font-body); color: var(--gray-700); }
+  .sg-a11y ul { margin: 0; padding-left: var(--space-5); display: flex; flex-direction: column; gap: var(--space-1_5); }
+  .sg-a11y code, .sg-code__a11y code { background: var(--gray-100); padding: 1px 4px; border-radius: var(--radius-xs); color: var(--gray-800); font-size: 12px; overflow-wrap: anywhere; }
+  .sg-a11y .sg-code__block h3 { margin-top: var(--space-4); }
+  .sg-a11y__built { padding: var(--space-4) var(--space-5); border: 1px solid var(--success-200); border-radius: var(--radius-lg); background: var(--success-25, var(--success-50)); }
+  .sg-a11y__built h3 { margin: 0 0 var(--space-2); }
+  .sg-code__a11y { margin: 0; padding: var(--space-3) var(--space-4); border: 1px solid var(--blue-200); border-radius: var(--radius-lg); background: var(--blue-25); font: var(--fw-regular) var(--text-sm-size)/var(--text-sm-lh) var(--font-body); color: var(--gray-700); }
   .sg-states { max-width: 100%; overflow-x: auto; padding: 4px; display: grid; grid-template-columns: 120px repeat(var(--sg-cols, 4), max-content); align-items: center; gap: var(--space-3) var(--space-6); }
   .sg-states__na { color: var(--fg-tertiary); }
   .sg-states-panel { margin-top: var(--space-4); }
@@ -100,8 +113,8 @@
   .sg-code { display: flex; flex-direction: column; gap: var(--space-5); }
   .sg-code__block h3 { margin: 0 0 var(--space-2); }
   .sg-code__wrap { position: relative; }
-  .sg-code pre { margin: 0; max-height: 360px; overflow: auto; padding: var(--space-4) var(--space-5); padding-right: 96px; border-radius: var(--radius-lg); background: var(--gray-900); color: var(--gray-100); font: var(--fw-regular) 12px/20px var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; } /* long lines wrap instead of scrolling sideways */
-  .sg-code pre:focus-visible { outline: none; box-shadow: var(--ring-focus); }
+  .sg-code pre, .sg-a11y pre { margin: 0; max-height: 360px; overflow: auto; padding: var(--space-4) var(--space-5); padding-right: 96px; border-radius: var(--radius-lg); background: var(--gray-900); color: var(--gray-100); font: var(--fw-regular) 12px/20px var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; } /* long lines wrap instead of scrolling sideways */
+  .sg-code pre:focus-visible, .sg-a11y pre:focus-visible { outline: none; box-shadow: var(--ring-focus); }
   .sg-code__copy { position: absolute; top: var(--space-2); right: var(--space-2); }
   .sg-code__uses { margin: var(--space-2) 0 0; font-size: 12px; line-height: 18px; color: var(--fg-secondary); }
   .sg-code__uses code { white-space: nowrap; background: var(--gray-100); padding: 1px 4px; border-radius: var(--radius-xs); color: var(--gray-800); }
@@ -641,27 +654,27 @@
       <div class="sg-panel">
         <h3 style="margin-top:0">Hierarchy</h3>
         <div class="sg-row" data-sg-example="Hierarchy">
-          <button class="cc-btn cc-btn--primary">Primary</button>
-          <button class="cc-btn cc-btn--secondary">Secondary</button>
-          <button class="cc-btn cc-btn--tertiary">Tertiary</button>
-          <button class="cc-btn cc-btn--primary" disabled>Disabled</button>
-          <button class="cc-icon-btn" aria-label="Help"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8"/><path d="M7.6 7.5a2.5 2.5 0 0 1 4.85.83c0 1.67-2.5 2.5-2.5 2.5M10 14.17h.01"/></svg></button>
+          <button type="button" class="cc-btn cc-btn--primary">Primary</button>
+          <button type="button" class="cc-btn cc-btn--secondary">Secondary</button>
+          <button type="button" class="cc-btn cc-btn--tertiary">Tertiary</button>
+          <button type="button" class="cc-btn cc-btn--primary" disabled>Disabled</button>
+          <button type="button" class="cc-icon-btn" aria-label="Help"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8"/><path d="M7.6 7.5a2.5 2.5 0 0 1 4.85.83c0 1.67-2.5 2.5-2.5 2.5M10 14.17h.01"/></svg></button>
         </div>
         <h3>States</h3>
         <div class="sg-states" aria-hidden="true">
           <span></span><span class="sg-states__head">Default</span><span class="sg-states__head">Hover</span><span class="sg-states__head">Focus</span><span class="sg-states__head">Disabled</span>
-          <span class="sg-states__head">Primary</span><button class="cc-btn cc-btn--primary" tabindex="-1">Save</button><button class="cc-btn cc-btn--primary" tabindex="-1" data-sg-state="hover">Save</button><button class="cc-btn cc-btn--primary" tabindex="-1" data-sg-state="focus">Save</button><button class="cc-btn cc-btn--primary" tabindex="-1" disabled>Save</button>
-          <span class="sg-states__head">Secondary</span><button class="cc-btn cc-btn--secondary" tabindex="-1">Cancel</button><button class="cc-btn cc-btn--secondary" tabindex="-1" data-sg-state="hover">Cancel</button><button class="cc-btn cc-btn--secondary" tabindex="-1" data-sg-state="focus">Cancel</button><button class="cc-btn cc-btn--secondary" tabindex="-1" disabled>Cancel</button>
-          <span class="sg-states__head">Tertiary</span><button class="cc-btn cc-btn--tertiary" tabindex="-1">Skip</button><button class="cc-btn cc-btn--tertiary" tabindex="-1" data-sg-state="hover">Skip</button><button class="cc-btn cc-btn--tertiary" tabindex="-1" data-sg-state="focus">Skip</button><button class="cc-btn cc-btn--tertiary" tabindex="-1" disabled>Skip</button>
-          <span class="sg-states__head">Icon button</span><button class="cc-icon-btn" tabindex="-1" aria-label="Help"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8"/><path d="M7.6 7.5a2.5 2.5 0 0 1 4.85.83c0 1.67-2.5 2.5-2.5 2.5M10 14.17h.01"/></svg></button><button class="cc-icon-btn" tabindex="-1" data-sg-state="hover" aria-label="Help"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8"/><path d="M7.6 7.5a2.5 2.5 0 0 1 4.85.83c0 1.67-2.5 2.5-2.5 2.5M10 14.17h.01"/></svg></button><button class="cc-icon-btn" tabindex="-1" data-sg-state="focus" aria-label="Help"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8"/><path d="M7.6 7.5a2.5 2.5 0 0 1 4.85.83c0 1.67-2.5 2.5-2.5 2.5M10 14.17h.01"/></svg></button><button class="cc-icon-btn" tabindex="-1" disabled aria-label="Help"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8"/><path d="M7.6 7.5a2.5 2.5 0 0 1 4.85.83c0 1.67-2.5 2.5-2.5 2.5M10 14.17h.01"/></svg></button>
+          <span class="sg-states__head">Primary</span><button type="button" class="cc-btn cc-btn--primary" tabindex="-1">Save</button><button type="button" class="cc-btn cc-btn--primary" tabindex="-1" data-sg-state="hover">Save</button><button type="button" class="cc-btn cc-btn--primary" tabindex="-1" data-sg-state="focus">Save</button><button type="button" class="cc-btn cc-btn--primary" tabindex="-1" disabled>Save</button>
+          <span class="sg-states__head">Secondary</span><button type="button" class="cc-btn cc-btn--secondary" tabindex="-1">Cancel</button><button type="button" class="cc-btn cc-btn--secondary" tabindex="-1" data-sg-state="hover">Cancel</button><button type="button" class="cc-btn cc-btn--secondary" tabindex="-1" data-sg-state="focus">Cancel</button><button type="button" class="cc-btn cc-btn--secondary" tabindex="-1" disabled>Cancel</button>
+          <span class="sg-states__head">Tertiary</span><button type="button" class="cc-btn cc-btn--tertiary" tabindex="-1">Skip</button><button type="button" class="cc-btn cc-btn--tertiary" tabindex="-1" data-sg-state="hover">Skip</button><button type="button" class="cc-btn cc-btn--tertiary" tabindex="-1" data-sg-state="focus">Skip</button><button type="button" class="cc-btn cc-btn--tertiary" tabindex="-1" disabled>Skip</button>
+          <span class="sg-states__head">Icon button</span><button type="button" class="cc-icon-btn" tabindex="-1" aria-label="Help"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8"/><path d="M7.6 7.5a2.5 2.5 0 0 1 4.85.83c0 1.67-2.5 2.5-2.5 2.5M10 14.17h.01"/></svg></button><button type="button" class="cc-icon-btn" tabindex="-1" data-sg-state="hover" aria-label="Help"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8"/><path d="M7.6 7.5a2.5 2.5 0 0 1 4.85.83c0 1.67-2.5 2.5-2.5 2.5M10 14.17h.01"/></svg></button><button type="button" class="cc-icon-btn" tabindex="-1" data-sg-state="focus" aria-label="Help"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8"/><path d="M7.6 7.5a2.5 2.5 0 0 1 4.85.83c0 1.67-2.5 2.5-2.5 2.5M10 14.17h.01"/></svg></button><button type="button" class="cc-icon-btn" tabindex="-1" disabled aria-label="Help"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8"/><path d="M7.6 7.5a2.5 2.5 0 0 1 4.85.83c0 1.67-2.5 2.5-2.5 2.5M10 14.17h.01"/></svg></button>
         </div>
         <p class="sg-sr">The states grid shows each button at rest, on hover, with keyboard focus and disabled.</p>
         <h3>Sizes</h3>
         <div class="sg-row" data-sg-example="Sizes">
-          <button class="cc-btn cc-btn--primary cc-btn--xs">Extra small · 32</button>
-          <button class="cc-btn cc-btn--primary cc-btn--sm">Small · 36</button>
-          <button class="cc-btn cc-btn--primary">Medium · 40</button>
-          <button class="cc-btn cc-btn--primary cc-btn--lg">Large · 44</button>
+          <button type="button" class="cc-btn cc-btn--primary cc-btn--xs">Extra small · 32</button>
+          <button type="button" class="cc-btn cc-btn--primary cc-btn--sm">Small · 36</button>
+          <button type="button" class="cc-btn cc-btn--primary">Medium · 40</button>
+          <button type="button" class="cc-btn cc-btn--primary cc-btn--lg">Large · 44</button>
         </div>
         <table class="sg-spec">
           <tr><th>Class</th><th>Height</th><th>Background</th><th>Label</th><th>Shadow</th></tr>
@@ -674,7 +687,7 @@
           <tr><td>Target size</td><td colspan="4">Extra small (32px) is the smallest button. Nothing interactive goes below 24 × 24px (WCAG 2.2, 2.5.8).</td></tr>
         </table>
       </div>
-          <template data-sg-snippet="Disabled"><button class="cc-btn cc-btn--primary" disabled>Save</button></template>
+          <template data-sg-snippet="Disabled"><button type="button" class="cc-btn cc-btn--primary" disabled>Save</button></template>
     </section>
 
     <section id="icon-buttons" data-sg-code data-sg-states=".cc-icon-btn">
@@ -852,7 +865,7 @@
     <section id="table-sort" data-sg-code data-sg-states=".cc-th-sort" data-sg-state-list="Default,Hover,Focus">
       <h2>Sortable table headers</h2>
       <p>Every column people would order by is sortable. The header text is a button: click sorts ascending, again descending, a third time goes back to the default order. Hover shows an up-and-down chevron (always shown on touch screens); a sorted column keeps both chevrons in place, darkens the one for its direction (up = ascending, down = descending), fades the other, and darkens its text. Put <code>aria-sort</code> on the <code>th</code> (WCAG 4.1.2). Actions, checkboxes and long free-text columns are not sortable.</p>
-      <div class="sg-panel" style="padding:0;">
+      <div class="sg-panel" style="padding:0; overflow-x:auto;">
         <table style="width:100%; border-collapse:collapse;"><thead><tr style="background:var(--gray-50);"><th aria-sort="descending" style="text-align:left; border-bottom:1px solid var(--gray-200);"><button type="button" class="cc-th-sort is-desc">Order placed<span class="cc-th-sort__icon" aria-hidden="true"><svg class="cc-th-sort__both" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg><svg class="cc-th-sort__up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg><svg class="cc-th-sort__down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></span></button></th><th aria-sort="none" style="text-align:left; border-bottom:1px solid var(--gray-200);"><button type="button" class="cc-th-sort">Organization<span class="cc-th-sort__icon" aria-hidden="true"><svg class="cc-th-sort__both" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg><svg class="cc-th-sort__up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg><svg class="cc-th-sort__down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></span></button></th><th aria-sort="none" style="text-align:left; border-bottom:1px solid var(--gray-200);"><button type="button" class="cc-th-sort">Status<span class="cc-th-sort__icon" aria-hidden="true"><svg class="cc-th-sort__both" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg><svg class="cc-th-sort__up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg><svg class="cc-th-sort__down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></span></button></th><th style="text-align:left; padding:var(--space-2_5) var(--space-3); border-bottom:1px solid var(--gray-200); font:var(--fw-medium) var(--text-xs-size)/var(--text-xs-lh) var(--font-body); color:var(--gray-600);">Actions</th></tr></thead><tbody><tr><td style="padding:var(--space-3) var(--space-5);">23 Nov 2026</td><td style="padding:var(--space-3);">CFA Institute</td><td style="padding:var(--space-3);"><span class="cc-badge cc-badge--warning">Pending</span></td><td style="padding:var(--space-3);">—</td></tr></tbody></table>
       </div>
     </section>
@@ -1147,10 +1160,10 @@
           <div style="font: var(--fw-medium) var(--text-sm-size)/var(--text-sm-lh) var(--font-body); color: var(--fg-secondary)">Credentials earned</div>
           <div style="margin-top: var(--space-2); font: var(--fw-semibold) var(--text-display-sm-size)/var(--text-display-sm-lh) var(--font-display)">12</div>
         </div>
-        <div class="cc-card cc-card--interactive" tabindex="0">
-          <div class="sg-row" style="justify-content: space-between"><b style="font-size: var(--text-md-size)">Official transcript</b><span class="cc-badge cc-badge--success">Free</span></div>
-          <p style="margin: var(--space-1) 0 0; font-size: var(--text-sm-size); line-height: var(--text-sm-lh); color: var(--fg-secondary)">Clickable card: hover or tab to it.</p>
-        </div>
+        <a class="cc-card cc-card--interactive" href="#cards" style="display:block; color:inherit; text-decoration:none;">
+          <div class="sg-row" style="justify-content: space-between"><h3 style="margin:0; font: var(--fw-bold) var(--text-md-size)/var(--text-md-lh) var(--font-body)">Official transcript</h3><span class="cc-badge cc-badge--success">Free</span></div>
+          <p style="margin: var(--space-1) 0 0; font-size: var(--text-sm-size); line-height: var(--text-sm-lh); color: var(--fg-secondary)">Clickable card: the whole card is one link. Hover or tab to it.</p>
+        </a>
         <div class="cc-card cc-card--compact">
           <b style="font-size: var(--text-sm-size)">Compact card</b>
           <p style="margin: var(--space-1) 0 0; font-size: var(--text-sm-size); line-height: var(--text-sm-lh); color: var(--fg-secondary)">16px padding for sidebars and dense lists.</p>
@@ -1163,10 +1176,10 @@
       <p>A white panel over the <code>--overlay-backdrop</code> scrim (<code>cc-dialog-overlay</code>). It centers when it fits and scrolls from the top when it doesn't (WCAG 1.4.10). Shown on a sample backdrop here.</p>
       <h3>Confirmation (icon left): Unsaved changes, deletes</h3>
       <div style="background:var(--overlay-backdrop); border-radius:var(--radius-xl); padding:var(--space-8); display:flex; justify-content:center;">
-        <div class="cc-dialog" role="alertdialog" aria-labelledby="sg-dlg1" style="position:relative; padding:var(--space-5) var(--space-6) var(--space-6);">
+        <div class="cc-dialog" role="alertdialog" data-sg-code-aria-modal="true" aria-labelledby="sg-dlg1" aria-describedby="sg-dlg1-d" style="position:relative; padding:var(--space-5) var(--space-6) var(--space-6);">
           <div style="display:flex; gap:var(--space-4); padding-right:var(--space-8);">
             <span aria-hidden="true" style="width:40px; height:40px; flex-shrink:0; border-radius:var(--radius-full); background:var(--warning-50); color:var(--warning-700); display:inline-flex; align-items:center; justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg></span>
-            <div><h2 id="sg-dlg1" style="margin:0; font:var(--fw-semibold) var(--text-md-size)/var(--text-md-lh) var(--font-body); color:var(--gray-900);">Unsaved changes</h2><p style="margin:0; font:var(--fw-regular) var(--text-sm-size)/var(--text-sm-lh) var(--font-body); color:var(--fg-secondary);">Are you sure you want to leave this page? All changes will be lost.</p></div>
+            <div><h2 id="sg-dlg1" style="margin:0; font:var(--fw-semibold) var(--text-md-size)/var(--text-md-lh) var(--font-body); color:var(--gray-900);">Unsaved changes</h2><p id="sg-dlg1-d" style="margin:0; font:var(--fw-regular) var(--text-sm-size)/var(--text-sm-lh) var(--font-body); color:var(--fg-secondary);">Are you sure you want to leave this page? All changes will be lost.</p></div>
           </div>
           <button type="button" class="cc-icon-btn" aria-label="Close" style="position:absolute; top:var(--space-4); right:var(--space-4);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
           <div class="cc-dialog__actions"><button type="button" class="cc-btn cc-btn--tertiary">Cancel</button><button type="button" class="cc-btn cc-btn--secondary">Discard changes</button><button type="button" class="cc-btn cc-btn--primary">Save changes</button></div>
@@ -1176,9 +1189,9 @@
       <h3>Session timeout</h3>
       <p>The Student Store version is the reference (no icon, Stay signed in). CC Platform adds the icon and uses its own message and Continue session.</p>
       <div data-sg-label="Session timeout: CC Platform (with icon)" style="background:var(--overlay-backdrop); border-radius:var(--radius-xl); padding:var(--space-8); display:flex; justify-content:center; margin-bottom:var(--space-4);">
-        <div class="cc-dialog" role="alertdialog" aria-labelledby="sg-to1-t" aria-describedby="sg-to1-d">
+        <div class="cc-dialog" role="alertdialog" data-sg-code-aria-modal="true" aria-labelledby="sg-to1-t" aria-describedby="sg-to1-d">
           <div class="cc-timeout">
-            <span class="cc-dialog__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+            <span class="cc-dialog__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
             <div class="cc-timeout__body">
               <h2 id="sg-to1-t" class="cc-dialog__title">Session Expiring Soon</h2>
               <p id="sg-to1-d" class="cc-dialog__message">For your security, your session will expire soon due to inactivity. Save your work to avoid losing changes.</p>
@@ -1188,7 +1201,7 @@
         </div>
       </div>
       <div data-sg-label="Session timeout: Student Store" style="background:var(--overlay-backdrop); border-radius:var(--radius-xl); padding:var(--space-8); display:flex; justify-content:center; margin-bottom:var(--space-4);">
-        <div class="cc-dialog" role="alertdialog" aria-labelledby="sg-to2-t" aria-describedby="sg-to2-d">
+        <div class="cc-dialog" role="alertdialog" data-sg-code-aria-modal="true" aria-labelledby="sg-to2-t" aria-describedby="sg-to2-d">
           <div class="cc-timeout">
             <div class="cc-timeout__body">
               <h2 id="sg-to2-t" class="cc-dialog__title">Session Expiring Soon</h2>
@@ -1222,6 +1235,1005 @@
       Prototype pages are checked against this system with <code>python3 tools/drift_check.py</code>.
     </footer>
   </main>
+<!-- a11y:start -->
+<!-- Built by tools/build_a11y.py from a11y/*.md. Edit those files, not this block. -->
+<template data-sg-a11y="alerts">
+<h3>Built in <span class="sg-a11y__sub">(comes with components.css, nothing to add)</span></h3>
+<ul>
+<li>Each status pairs its color with an icon and a title, not color alone (1.4.1)</li>
+<li>Text passes 4.5:1 on every tint (1.4.3)</li>
+<li>The close button is a <code>cc-icon-btn</code>, with its focus ring and 36px target (2.4.7, 2.5.8)</li>
+<li>High contrast mode draws a border around the alert</li>
+</ul>
+<h3>Notes</h3>
+<ul>
+<li>The title carries the meaning; color and icon are extra.</li>
+<li>Text contrast: <code>--gray-900</code> and <code>--gray-700</code> on <code>--warning-50</code> and <code>--blue-50</code> are above 9:1.</li>
+</ul>
+<ul>
+<li>Message text <code>--warning-700</code> is 5.2:1 on <code>--warning-50</code>; <code>--blue-800</code> is 7.8:1 on <code>--blue-50</code>.</li>
+</ul>
+<h3>Keyboard</h3>
+<ul>
+<li>The Dismiss button is a normal Tab stop. After dismissing, move focus to the next logical place, such as the page heading or the first field (2.4.3).</li>
+</ul>
+<h3>Screen readers</h3>
+<ul>
+<li>The icon is <code>aria-hidden="true"</code>; the title text says what kind of alert it is ("Session expired"), so it doesn't depend on the icon or color (1.1.1, 1.4.1).</li>
+<li>On page load: give it <code>tabindex="-1"</code> and move focus to it, or put its text in a live region. After an action (a failed save): use <code>role="alert"</code> so it's announced right away (4.1.3).</li>
+</ul>
+<h3>Don't</h3>
+<ul>
+<li>Don't add <code>role="alert"</code> to alerts that are already on the page at load; they won't be announced and some screen readers repeat them.</li>
+</ul>
+<h3>Accessible code</h3>
+<pre data-sg-a11y-code>&lt;div class=&quot;cc-alert cc-alert--warning&quot; tabindex=&quot;-1&quot; id=&quot;session-alert&quot;&gt;
+  &lt;span class=&quot;cc-alert__icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg focusable=&quot;false&quot; …&gt;&lt;/svg&gt;&lt;/span&gt;
+  &lt;div class=&quot;cc-alert__body&quot;&gt;
+    &lt;p class=&quot;cc-alert__title&quot;&gt;Session expired&lt;/p&gt;
+    &lt;p class=&quot;cc-alert__message&quot;&gt;For your security, you were signed out. Sign in again to continue.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;cc-icon-btn cc-icon-btn--xs cc-alert__close&quot; aria-label=&quot;Dismiss&quot;&gt;
+    &lt;svg aria-hidden=&quot;true&quot; focusable=&quot;false&quot; …&gt;&lt;/svg&gt;
+  &lt;/button&gt;
+&lt;/div&gt;
+&lt;script&gt;document.getElementById(&#x27;session-alert&#x27;).focus();&lt;/script&gt;</pre>
+<p>See the <a class="cc-link cc-link--inline" href="#accessibility">Accessibility</a> page for the rules every component follows.</p>
+</template>
+<template data-sg-a11y="badges">
+<h3>Built in <span class="sg-a11y__sub">(comes with components.css, nothing to add)</span></h3>
+<ul>
+<li>Each status uses its 700 text on its 50 tint, above 4.5:1 (1.4.3)</li>
+<li>Status comes from the word in the badge, not color alone (1.4.1)</li>
+<li>High contrast mode draws a border around the badge</li>
+</ul>
+<h3>Notes</h3>
+<ul>
+<li>The text carries the meaning. The dot only adds to it, so status never depends on color alone.</li>
+<li>Each 700-step text color is at least 5.2:1 on its 50-step fill.</li>
+</ul>
+<h3>Keyboard</h3>
+<ul>
+<li>Badges aren't interactive and aren't Tab stops. If a badge opens something, put it inside a real button or link.</li>
+</ul>
+<h3>Screen readers</h3>
+<ul>
+<li>The badge is plain text, so screen readers read the status word. The dot is <code>aria-hidden="true"</code>.</li>
+<li>A bare number needs context: add hidden text, such as <code>24&lt;span class="cc-sr-only"&gt; orders&lt;/span&gt;</code>.</li>
+</ul>
+<h3>Don't</h3>
+<ul>
+<li>Don't use color as the only difference between two statuses.</li>
+<li>Don't use <code>--success-500</code> or <code>--warning-500</code> for badge text (under 3:1).</li>
+</ul>
+<h3>Accessible code</h3>
+<pre data-sg-a11y-code>&lt;span class=&quot;cc-badge cc-badge--success cc-badge--square&quot;&gt;
+  &lt;span class=&quot;cc-badge__dot&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;Complete
+&lt;/span&gt;
+&lt;span class=&quot;cc-badge cc-badge--brand&quot;&gt;24&lt;span class=&quot;cc-sr-only&quot;&gt; orders&lt;/span&gt;&lt;/span&gt;</pre>
+<p>See the <a class="cc-link cc-link--inline" href="#accessibility">Accessibility</a> page for the rules every component follows.</p>
+</template>
+<template data-sg-a11y="breadcrumb">
+<h3>Built in <span class="sg-a11y__sub">(comes with components.css, nothing to add)</span></h3>
+<ul>
+<li>Keyboard focus ring: <code>--ring-focus</code> (2px <code>--blue-400</code>) on <code>:focus-visible</code> only, so mouse clicks don't flash it (2.4.7, 1.4.11)</li>
+<li>The parent button and Back are 28 × 28px (2.5.8)</li>
+<li>Icon <code>--gray-600</code> is 7.1:1 on white (6.6:1 on hover) and chip text <code>--gray-900</code> on <code>--gray-100</code> is 15.5:1 (1.4.3, 1.4.11)</li>
+<li>A long current-page name shortens with … instead of running off a narrow screen (1.4.10)</li>
+<li>Windows high contrast mode: real outlines replace the ring and the edges, which would otherwise disappear</li>
+<li>Reduced motion: transitions and animations turn off when the device asks for less motion (2.3.3)</li>
+</ul>
+<h3>Notes</h3>
+<ul>
+<li>The breadcrumb is a <code>&lt;nav aria-label="Breadcrumb"&gt;</code> landmark and the current page has <code>aria-current="page"</code> (1.3.1).</li>
+<li>The icon-only button has an accessible name, the list's name, plus a matching tooltip (1.1.1, 2.4.4). The separator chevrons are <code>aria-hidden="true"</code>.</li>
+<li>The <code>--gray-400</code> chevron is decorative and hidden from screen readers, so it doesn't need 3:1; the chip shows which item is current.</li>
+</ul>
+<h3>Keyboard</h3>
+<ul>
+<li>The parent button and Back are Tab stops, activated with Enter or Space (2.1.1), with a visible focus ring (2.4.7). The current page chip is not focusable.</li>
+</ul>
+<h3>Screen readers</h3>
+<ul>
+<li>Reads as "Breadcrumb navigation, Organizations, button; Organization Profile, current page".</li>
+</ul>
+<h3>Don't</h3>
+<ul>
+<li>Don't make the current page a link.</li>
+<li>Don't use color alone to show which item is current; the chip shape and <code>aria-current</code> do that.</li>
+</ul>
+<h3>Accessible code</h3>
+<pre data-sg-a11y-code>&lt;nav class=&quot;cc-breadcrumb cc-page-crumb&quot; aria-label=&quot;Breadcrumb&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;cc-breadcrumb__home&quot; aria-label=&quot;Organizations&quot; title=&quot;Organizations&quot;&gt;&lt;!-- graduation-cap icon, aria-hidden --&gt;&lt;/button&gt;
+  &lt;svg class=&quot;cc-breadcrumb__sep&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- chevron-right --&gt;&lt;/svg&gt;
+  &lt;span class=&quot;cc-breadcrumb__current&quot; aria-current=&quot;page&quot;&gt;Organization Profile&lt;/span&gt;
+&lt;/nav&gt;
+
+&lt;button type=&quot;button&quot; class=&quot;cc-back cc-page-crumb&quot;&gt;&lt;svg aria-hidden=&quot;true&quot;&gt;&lt;!-- chevron-left --&gt;&lt;/svg&gt;Cancel&lt;/button&gt;</pre>
+<p>See the <a class="cc-link cc-link--inline" href="#accessibility">Accessibility</a> page for the rules every component follows.</p>
+</template>
+<template data-sg-a11y="buttons">
+<h3>Built in <span class="sg-a11y__sub">(comes with components.css, nothing to add)</span></h3>
+<ul>
+<li>Keyboard focus ring: <code>--ring-focus</code> (2px <code>--blue-400</code>) on <code>:focus-visible</code> only, so mouse clicks don't flash it (2.4.7, 1.4.11)</li>
+<li>Targets: 32 / 36 / 40 / 44px buttons and 32 / 36 / 44px icon buttons, all above the 24 × 24px minimum (2.5.8)</li>
+<li>Text and icon contrast pass on every style, including hover; destructive uses <code>--error-700</code> (1.4.3, 1.4.11)</li>
+<li>Windows high contrast mode: real outlines replace the ring and the edges, which would otherwise disappear</li>
+<li>Reduced motion: transitions and animations turn off when the device asks for less motion (2.3.3)</li>
+</ul>
+<h3>Notes</h3>
+<ul>
+<li>Nothing interactive goes below 24×24px (2.5.8). The smallest button is 32px.</li>
+<li>Every button shows <code>--ring-focus</code> on keyboard focus: a 2px <code>--blue-400</code> ring at 3.82:1 on white (2.4.7, 1.4.11).</li>
+<li>Disabled buttons are exempt from text contrast (1.4.3). Use <code>aria-disabled="true"</code> instead of <code>disabled</code> when people need to reach the button and hear why it's off (it keeps the focus ring).</li>
+<li>Destructive buttons use <code>--error-700</code> (6.57:1 behind white text, and as text on white), because <code>--error-500</code> is only 3.76:1.</li>
+</ul>
+<h3>Keyboard</h3>
+<ul>
+<li>Native <code>&lt;button type="button"&gt;</code> gives Enter and Space for free. Never use a <code>&lt;div&gt;</code> or <code>&lt;a&gt;</code> without <code>href</code> as a button.</li>
+<li>Links (<code>&lt;a href&gt;</code>) go somewhere; buttons do something (4.1.2).</li>
+</ul>
+<h3>Screen readers</h3>
+<ul>
+<li>Icons inside a labelled button get <code>aria-hidden="true"</code>.</li>
+<li>The icon button's <code>aria-label</code> names the action and what it acts on; repeated buttons in a table name their row.</li>
+<li>The visible label is the start of the accessible name, so voice control ("click Place order") works (2.5.3).</li>
+<li>While saving, keep the label and add <code>aria-busy="true"</code> and <code>aria-disabled="true"</code>; announce the result in a live region.</li>
+</ul>
+<h3>Don't</h3>
+<ul>
+<li>Don't disable a submit button to show a form is incomplete; let people submit and show the errors (3.3.1). The code-entry button is the agreed exception.</li>
+<li>Don't use "Click here" or a bare "Submit"; say what happens.</li>
+</ul>
+<h3>Accessible code</h3>
+<pre data-sg-a11y-code>&lt;button type=&quot;button&quot; class=&quot;cc-btn cc-btn--primary&quot;&gt;
+  &lt;svg aria-hidden=&quot;true&quot; focusable=&quot;false&quot; …&gt;&lt;/svg&gt;
+  Place order
+&lt;/button&gt;
+
+&lt;button type=&quot;button&quot; class=&quot;cc-icon-btn cc-icon-btn--xs&quot; aria-label=&quot;More actions for CC-2026-04-0421&quot;&gt;
+  &lt;svg aria-hidden=&quot;true&quot; focusable=&quot;false&quot; …&gt;&lt;/svg&gt;
+&lt;/button&gt;
+
+&lt;!-- Reachable, explains itself, still announced as unavailable --&gt;
+&lt;button type=&quot;button&quot; class=&quot;cc-btn cc-btn--primary&quot; aria-disabled=&quot;true&quot; aria-describedby=&quot;dl-why&quot;&gt;Download&lt;/button&gt;
+&lt;p id=&quot;dl-why&quot; class=&quot;cc-hint&quot;&gt;Available once the credential is valid.&lt;/p&gt;</pre>
+<p>See the <a class="cc-link cc-link--inline" href="#accessibility">Accessibility</a> page for the rules every component follows.</p>
+</template>
+<template data-sg-a11y="calendar">
+<h3>Built in <span class="sg-a11y__sub">(comes with components.css, nothing to add)</span></h3>
+<ul>
+<li>Keyboard focus ring: <code>--ring-focus</code> (2px <code>--blue-400</code>) on <code>:focus-visible</code> only, so mouse clicks don't flash it (2.4.7, 1.4.11)</li>
+<li>Days are 40 × 40px targets (2.5.8)</li>
+<li>Selected, today and outside-month days differ by fill, ring and weight, not color alone (1.4.1)</li>
+<li>Windows high contrast mode: real outlines replace the ring and the edges, which would otherwise disappear</li>
+<li>Reduced motion: transitions and animations turn off when the device asks for less motion (2.3.3)</li>
+</ul>
+<h3>Notes</h3>
+<ul>
+<li>Days are 40px targets, above the 24px minimum (WCAG 2.5.8).</li>
+<li>Days from the next or previous month can be picked, so they use <code>--gray-500</code> (4.56:1), not <code>--gray-400</code> (WCAG 1.4.3). Only not-allowed days use the lighter gray, which is exempt.</li>
+<li>Today is marked with a dot and selection with a fill plus <code>aria-pressed</code>, so neither relies on color alone (1.4.1).</li>
+<li>Focus shows the 2px <code>--ring-focus</code> ring on days, options and header buttons (2.4.7).</li>
+</ul>
+<h3>Keyboard</h3>
+<ul>
+<li>One Tab stop for the grid (roving <code>tabindex</code>): the selected day, or today, is <code>tabindex="0"</code>, every other day <code>-1</code>.</li>
+<li>Left/Right move a day, Up/Down a week, Home/End to the start/end of the week, Page Up/Page Down a month. Enter or Space picks. Esc closes and returns focus to the field (2.1.1).</li>
+</ul>
+<h3>Screen readers</h3>
+<ul>
+<li>Each day's <code>aria-label</code> is the full date: "Monday, November 16, 2026".</li>
+<li>Today has <code>aria-current="date"</code>; the selected day <code>aria-pressed="true"</code>; not-allowed days <code>aria-disabled="true"</code>.</li>
+<li>Put the month and year in a polite live region so "December 2026" is announced when the month changes (4.1.3).</li>
+</ul>
+<h3>Don't</h3>
+<ul>
+<li>Don't make the calendar the only way to enter a date: the date field stays typeable.</li>
+</ul>
+<h3>Accessible code</h3>
+<pre data-sg-a11y-code>&lt;div class=&quot;cc-calendar&quot; role=&quot;dialog&quot; aria-label=&quot;Choose start date&quot;&gt;
+  &lt;div class=&quot;cc-calendar__header&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;cc-calendar__heading&quot; aria-label=&quot;Choose month, November&quot;&gt;November&lt;/button&gt;
+    &lt;span class=&quot;cc-sr-only&quot; aria-live=&quot;polite&quot;&gt;November 2026&lt;/span&gt;
+    &lt;button type=&quot;button&quot; class=&quot;cc-icon-btn cc-icon-btn--xs&quot; aria-label=&quot;Previous month&quot;&gt;…&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;cc-icon-btn cc-icon-btn--xs&quot; aria-label=&quot;Next month&quot;&gt;…&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;cc-calendar__grid&quot;&gt;
+    &lt;div class=&quot;cc-calendar__cell&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;cc-calendar__day&quot; tabindex=&quot;0&quot; aria-pressed=&quot;true&quot;
+              aria-label=&quot;Tuesday, November 10, 2026&quot;&gt;10&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;cc-calendar__cell&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;cc-calendar__day&quot; tabindex=&quot;-1&quot; data-today=&quot;true&quot; aria-current=&quot;date&quot;
+              aria-label=&quot;Tuesday, November 17, 2026, today&quot;&gt;17&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+<p>See the <a class="cc-link cc-link--inline" href="#accessibility">Accessibility</a> page for the rules every component follows.</p>
+</template>
+<template data-sg-a11y="cards">
+<h3>Built in <span class="sg-a11y__sub">(comes with components.css, nothing to add)</span></h3>
+<ul>
+<li>Keyboard focus ring: <code>--ring-focus</code> (2px <code>--blue-400</code>) on <code>:focus-visible</code> only, so mouse clicks don't flash it (2.4.7, 1.4.11) on <code>cc-card--interactive</code></li>
+<li>Hover changes the border to <code>--gray-400</code>, not just the shadow</li>
+<li>High contrast mode draws the card's border</li>
+<li>Reduced motion: transitions and animations turn off when the device asks for less motion (2.3.3)</li>
+</ul>
+<h3>Notes</h3>
+<ul>
+<li>The gray-300 border (FX-09) is best practice, not a 3:1 requirement: the card's content identifies it (WCAG 1.4.11). Buttons, dropdown buttons, steppers and toggle groups keep their current borders for the same reason.</li>
+<li>Hover changes the border to <code>--gray-400</code>, so hover still shows a change. Keyboard focus is <code>--ring-focus</code>.</li>
+</ul>
+<h3>Keyboard</h3>
+<ul>
+<li>A card that opens something is one link or button, not a <code>&lt;div&gt;</code> with a click handler. Inside it, avoid other buttons; if the card needs actions, make only the title a link.</li>
+</ul>
+<h3>Screen readers</h3>
+<ul>
+<li>Start each card with a real heading (<code>&lt;h2&gt;</code> or <code>&lt;h3&gt;</code> by page structure) so screen reader users can jump between cards (1.3.1, 2.4.6).</li>
+<li>A clickable card's name is its heading; keep it short so the link isn't read as one long sentence (2.4.4).</li>
+</ul>
+<h3>Don't</h3>
+<ul>
+<li>Don't nest a link inside an interactive card's link.</li>
+</ul>
+<h3>Accessible code</h3>
+<pre data-sg-a11y-code>&lt;!-- Read-only module --&gt;
+&lt;section class=&quot;cc-card&quot; aria-labelledby=&quot;orders-h&quot;&gt;
+  &lt;h2 id=&quot;orders-h&quot;&gt;Orders this month&lt;/h2&gt;
+  …
+&lt;/section&gt;
+
+&lt;!-- Whole card opens something --&gt;
+&lt;a class=&quot;cc-card cc-card--interactive&quot; href=&quot;/orders/CC-2026-04-0421&quot;&gt;
+  &lt;h3&gt;Order CC-2026-04-0421&lt;/h3&gt;
+  &lt;p&gt;3 diplomas · Shipped&lt;/p&gt;
+&lt;/a&gt;</pre>
+<p>See the <a class="cc-link cc-link--inline" href="#accessibility">Accessibility</a> page for the rules every component follows.</p>
+</template>
+<template data-sg-a11y="checkbox-radio">
+<h3>Built in <span class="sg-a11y__sub">(comes with components.css, nothing to add)</span></h3>
+<ul>
+<li>Keyboard focus ring: <code>--ring-focus</code> (2px <code>--blue-400</code>) on <code>:focus-visible</code> only, so mouse clicks don't flash it (2.4.7, 1.4.11); checkbox and radio get a 2px white gap before the ring</li>
+<li>Rows are at least 24px tall and the whole label is the click target (2.5.8)</li>
+<li>Error state adds a <code>--error-500</code> edge (pair it with a message, 3.3.1)</li>
+<li>Native inputs, so checked state and keyboard behavior come from the browser</li>
+<li>Windows high contrast mode: real outlines replace the ring and the edges, which would otherwise disappear</li>
+<li>Reduced motion: transitions and animations turn off when the device asks for less motion (2.3.3)</li>
+</ul>
+<h3>Notes</h3>
+<ul>
+<li>An empty box is identified only by its border, so the border must meet 3:1 (WCAG 1.4.11): <code>--border-input</code> is 3.17:1 on white and 3.04:1 on <code>--gray-50</code>. That's why the edge is darker than the <code>--gray-300</code> in the original spec. <code>--gray-300</code> (1.44:1) isn't enough.</li>
+<li>Disabled boxes are exempt from 3:1, so they use the light <code>--gray-300</code> edge.</li>
+<li>The focus ring is <code>--blue-400</code> (3.55:1 on white) with a white gap so it reads apart from the checked fill.</li>
+<li>The whole label row is the click target and at least 24px tall (2.5.8).</li>
+</ul>
+<h3>Keyboard</h3>
+<ul>
+<li>Space toggles. Each checkbox is its own Tab stop.</li>
+</ul>
+<h3>Screen readers</h3>
+<ul>
+<li>A list of related checkboxes sits in a <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code> (1.3.1).</li>
+<li>A "Select all" box that's partly checked sets <code>input.indeterminate = true</code> so it's announced as mixed.</li>
+</ul>
+<h3>Don't</h3>
+<ul>
+<li>Don't build a checkbox from a <code>&lt;div&gt;</code> and an icon; use the native input.</li>
+</ul>
+<h3>Accessible code</h3>
+<pre data-sg-a11y-code>&lt;fieldset class=&quot;cc-field&quot;&gt;
+  &lt;legend class=&quot;cc-label&quot;&gt;Notify me about&lt;/legend&gt;
+  &lt;label class=&quot;cc-checkbox&quot;&gt;&lt;input type=&quot;checkbox&quot; class=&quot;cc-checkbox__input&quot; name=&quot;notify&quot; value=&quot;orders&quot;&gt; Orders&lt;/label&gt;
+  &lt;label class=&quot;cc-checkbox&quot;&gt;&lt;input type=&quot;checkbox&quot; class=&quot;cc-checkbox__input&quot; name=&quot;notify&quot; value=&quot;holds&quot;&gt; Holds&lt;/label&gt;
+&lt;/fieldset&gt;
+
+&lt;label class=&quot;cc-checkbox&quot;&gt;
+  &lt;input type=&quot;checkbox&quot; class=&quot;cc-checkbox__input&quot; required aria-invalid=&quot;true&quot; aria-describedby=&quot;own-err&quot;&gt;
+  I confirm this credential is mine
+&lt;/label&gt;
+&lt;span id=&quot;own-err&quot; class=&quot;cc-hint cc-hint--error&quot;&gt;Confirm this credential is yours to continue.&lt;/span&gt;</pre>
+<p>See the <a class="cc-link cc-link--inline" href="#accessibility">Accessibility</a> page for the rules every component follows.</p>
+<h3>Radio</h3>
+<ul>
+<li>An empty circle is identified only by its border: <code>--border-input</code> is 3.17:1 on white (WCAG 1.4.11), the same edge as the checkbox. That's why the edge is darker than the <code>--gray-300</code> in the original spec.</li>
+<li>Disabled radios are exempt from 3:1, so they use the light <code>--gray-300</code> edge.</li>
+<li>Arrow keys move between options in a group; Tab enters and leaves the group.</li>
+</ul>
+<h3>Keyboard</h3>
+<ul>
+<li>Tab enters the group on the selected radio; arrow keys move and select; Tab leaves.</li>
+</ul>
+<h3>Screen readers</h3>
+<ul>
+<li><code>&lt;fieldset&gt;</code> + <code>&lt;legend&gt;</code> announces the question with each option (1.3.1).</li>
+</ul>
+<h3>Don't</h3>
+<ul>
+<li>Don't use radios for 4 or more options; use a dropdown (see Settings group).</li>
+</ul>
+<h3>Accessible code</h3>
+<pre data-sg-a11y-code>&lt;fieldset class=&quot;cc-field&quot;&gt;
+  &lt;legend class=&quot;cc-label&quot;&gt;Role&lt;/legend&gt;
+  &lt;label class=&quot;cc-radio&quot;&gt;&lt;input type=&quot;radio&quot; class=&quot;cc-radio__input&quot; name=&quot;role&quot; value=&quot;admin&quot; checked&gt; Admin&lt;/label&gt;
+  &lt;label class=&quot;cc-radio&quot;&gt;&lt;input type=&quot;radio&quot; class=&quot;cc-radio__input&quot; name=&quot;role&quot; value=&quot;standard&quot;&gt; Standard&lt;/label&gt;
+&lt;/fieldset&gt;</pre>
+<p>See the <a class="cc-link cc-link--inline" href="#accessibility">Accessibility</a> page for the rules every component follows.</p>
+</template>
+<template data-sg-a11y="code-entry">
+<h3>Built in <span class="sg-a11y__sub">(comes with components.css, nothing to add)</span></h3>
+<ul>
+<li>Field focus: a tight 2px <code>--blue-600</code> ring outside the 1px edge; <code>--error-500</code> when the box has <code>aria-invalid="true"</code> (2.4.7, 1.4.11)</li>
+<li>Box edges pass 3:1 (1.4.11)</li>
+<li>Windows high contrast mode: real outlines replace the ring and the edges, which would otherwise disappear</li>
+</ul>
+<h3>Notes</h3>
+<ul>
+<li>Box edges meet 3:1 (1.4.11). The hint tells people the code is checked automatically, so nothing changes without warning (3.2.2).</li>
+</ul>
+<ul>
+<li>3.3.8 Accessible Authentication (new in 2.2): never block paste, and keep <code>autocomplete="one-time-code"</code> so phones and password managers can fill it.</li>
+</ul>
+<h3>Keyboard</h3>
+<ul>
+<li>Typing a digit moves to the next box; Backspace in an empty box moves back; Left/Right move between boxes.</li>
+<li>Pasting a whole code into any box fills every box (3.3.8).</li>
+</ul>
+<h3>Screen readers</h3>
+<ul>
+<li><code>role="group"</code> labelled by the visible label, and each box named "Digit 1 of 6".</li>
+<li>When the code is wrong, move focus to the first box and link the error with <code>aria-describedby</code> so it's read (3.3.1).</li>
+</ul>
+<h3>Don't</h3>
+<ul>
+<li>Don't clear the boxes on an error without saying so.</li>
+<li>Don't add a time limit on typing the code.</li>
+</ul>
+<h3>Accessible code</h3>
+<pre data-sg-a11y-code>&lt;div class=&quot;cc-field&quot; role=&quot;group&quot; aria-labelledby=&quot;code-lbl&quot;&gt;
+  &lt;span class=&quot;cc-label&quot; id=&quot;code-lbl&quot;&gt;Verification code&lt;/span&gt;
+  &lt;p id=&quot;code-help&quot; class=&quot;cc-hint&quot;&gt;Enter the 6-digit code we emailed you. You&#x27;ll be signed in automatically.&lt;/p&gt;
+  &lt;div class=&quot;cc-code-entry&quot;&gt;
+    &lt;input class=&quot;cc-code-entry__box&quot; inputmode=&quot;numeric&quot; maxlength=&quot;1&quot; autocomplete=&quot;one-time-code&quot;
+           aria-label=&quot;Digit 1 of 6&quot; aria-describedby=&quot;code-help code-err&quot; aria-invalid=&quot;true&quot;&gt;
+    &lt;!-- digits 2–6 the same, with inputmode=&quot;numeric&quot; --&gt;
+  &lt;/div&gt;
+  &lt;span id=&quot;code-err&quot; class=&quot;cc-hint cc-hint--error&quot;&gt;That code is not valid. Check the code and try again. 2 attempts left.&lt;/span&gt;
+&lt;/div&gt;</pre>
+<p>See the <a class="cc-link cc-link--inline" href="#accessibility">Accessibility</a> page for the rules every component follows.</p>
+</template>
+<template data-sg-a11y="dialogs">
+<h3>Built in <span class="sg-a11y__sub">(comes with components.css, nothing to add)</span></h3>
+<ul>
+<li>The overlay centers the dialog when it fits and scrolls from the top when it doesn't, so nothing is cut off at 320px or 400% zoom (1.4.10)</li>
+<li>Buttons inside keep their focus rings and sizes (2.4.7, 2.5.8)</li>
+<li>High contrast mode draws the dialog's border</li>
+<li>Reduced motion: transitions and animations turn off when the device asks for less motion (2.3.3)</li>
+</ul>
+<h3>Notes</h3>
+<ul>
+<li>Buttons stack full width under 480px, and the dialog scrolls instead of cutting off at 400% zoom (1.4.10).</li>
+<li>The sticky footer never covers the focused field (2.4.11).</li>
+</ul>
+<h3>Keyboard</h3>
+<ul>
+<li>Focus moves into the dialog when it opens: to the first field, or to the least destructive button (Cancel) in a confirmation (2.4.3).</li>
+<li>Tab and Shift+Tab cycle inside; Esc closes; focus returns to the button that opened it (2.1.2).</li>
+<li>Background content is inert while it's open (<code>inert</code> on the page wrapper, or a native <code>&lt;dialog&gt;</code> opened with <code>showModal()</code>).</li>
+</ul>
+<h3>Screen readers</h3>
+<ul>
+<li><code>role="dialog"</code> (or <code>alertdialog</code> for confirmations that need a decision), <code>aria-modal="true"</code>, <code>aria-labelledby</code> the title and <code>aria-describedby</code> the message.</li>
+<li>The title is a heading (<code>&lt;h2&gt;</code>). The featured icon is <code>aria-hidden="true"</code>.</li>
+</ul>
+<h3>Accessible code</h3>
+<pre data-sg-a11y-code>&lt;div class=&quot;cc-dialog-overlay&quot;&gt;
+  &lt;div class=&quot;cc-dialog&quot; role=&quot;alertdialog&quot; aria-modal=&quot;true&quot;
+       aria-labelledby=&quot;rel-t&quot; aria-describedby=&quot;rel-d&quot;&gt;
+    &lt;span class=&quot;cc-dialog__icon cc-featured-icon&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/span&gt;
+    &lt;h2 class=&quot;cc-dialog__title&quot; id=&quot;rel-t&quot;&gt;Release hold?&lt;/h2&gt;
+    &lt;p class=&quot;cc-dialog__message&quot; id=&quot;rel-d&quot;&gt;3 orders will be sent for printing today.&lt;/p&gt;
+    &lt;div class=&quot;cc-dialog__actions&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;cc-btn cc-btn--secondary&quot; autofocus&gt;Cancel&lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;cc-btn cc-btn--destructive&quot;&gt;Release hold&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+<p>See the <a class="cc-link cc-link--inline" href="#accessibility">Accessibility</a> page for the rules every component follows.</p>
+</template>
+<template data-sg-a11y="dropdowns">
+<h3>Built in <span class="sg-a11y__sub">(comes with components.css, nothing to add)</span></h3>
+<ul>
+<li>Field focus: the 2px <code>--blue-600</code> ring on the trigger; options get <code>--ring-focus</code> (2.4.7)</li>
+<li>Triggers are 40px (36px small) and options at least 36px tall (2.5.8)</li>
+<li>Selected option shows a check mark and weight, not color alone (1.4.1)</li>
+<li>Windows high contrast mode: real outlines replace the ring and the edges, which would otherwise disappear</li>
+<li>Reduced motion: transitions and animations turn off when the device asks for less motion (2.3.3)</li>
+</ul>
+<h3>Notes</h3>
+<ul>
+<li>1.4.1: the chosen row has a check, not only a tint.</li>
+<li>1.4.11: the check (blue-600, 4.54:1) and the focus rings pass 3:1. A trigger is identified by its gray-500 chevron (4.8:1) and its text, so its resting edge can be the light gray-300; text boxes are different, because an empty box has nothing but its edge, so they keep <code>--border-input</code> (3.17:1).</li>
+<li>1.4.1: an error is shown by the error text under the field, with the error-500 edge as extra.</li>
+<li>2.1.1 / 2.4.7: everything works by keyboard with a visible focus ring.</li>
+<li>2.5.8: rows are 40px (36px compact), triggers 36–40px; all well above the 24px minimum.</li>
+<li>4.1.2: field triggers are named by their label (<code>aria-labelledby</code>), and filter buttons include the count in their name ("Area, 2 chosen").</li>
+<li>1.4.10: the menu is never wider than the screen minus 16px each side.</li>
+</ul>
+<h3>Keyboard</h3>
+<ul>
+<li>See Behavior: Enter, Space or Down opens; arrows, Home and End move; typing a letter jumps to the next match; Enter picks; Esc and Tab close and return focus to the button.</li>
+</ul>
+<h3>Screen readers</h3>
+<ul>
+<li>The trigger is <code>aria-haspopup="listbox"</code> with <code>aria-expanded</code> and <code>aria-controls</code>. The list is <code>role="listbox"</code> with <code>role="option"</code> rows and <code>aria-selected</code> on the chosen one.</li>
+<li>Searchable dropdowns announce the match count ("4 results") in a polite live region.</li>
+</ul>
+<h3>Don't</h3>
+<ul>
+<li>Don't use a native <code>&lt;select&gt;</code> for more than 6 options; it can't be styled or capped at 6 rows.</li>
+</ul>
+<h3>Accessible code</h3>
+<pre data-sg-a11y-code>&lt;div class=&quot;cc-field&quot;&gt;
+  &lt;span class=&quot;cc-label&quot; id=&quot;fmt-lbl&quot;&gt;Credential format&lt;/span&gt;
+  &lt;div class=&quot;cc-dropdown&quot;&gt;
+    &lt;button type=&quot;button&quot; id=&quot;fmt-btn&quot; class=&quot;cc-btn cc-btn--secondary cc-dropdown__trigger&quot;
+            aria-haspopup=&quot;listbox&quot; aria-expanded=&quot;true&quot; aria-controls=&quot;fmt-list&quot;
+            aria-labelledby=&quot;fmt-lbl fmt-btn&quot;&gt;
+      &lt;span class=&quot;cc-dropdown__value&quot;&gt;PDF&lt;/span&gt;
+      &lt;svg class=&quot;cc-dropdown__chevron&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot; …&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;div class=&quot;cc-dropdown__menu&quot;&gt;
+      &lt;div class=&quot;cc-dropdown__list&quot; role=&quot;listbox&quot; id=&quot;fmt-list&quot; aria-labelledby=&quot;fmt-lbl&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;cc-dropdown__option&quot; role=&quot;option&quot; aria-selected=&quot;true&quot; tabindex=&quot;-1&quot;&gt;
+          &lt;span class=&quot;cc-dropdown__label&quot;&gt;PDF&lt;/span&gt;
+          &lt;svg class=&quot;cc-dropdown__check&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot; …&gt;&lt;/svg&gt;
+        &lt;/button&gt;
+        &lt;button type=&quot;button&quot; class=&quot;cc-dropdown__option&quot; role=&quot;option&quot; aria-selected=&quot;false&quot; tabindex=&quot;-1&quot;&gt;
+          &lt;span class=&quot;cc-dropdown__label&quot;&gt;PNG&lt;/span&gt;
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+<p>See the <a class="cc-link cc-link--inline" href="#accessibility">Accessibility</a> page for the rules every component follows.</p>
+</template>
+<template data-sg-a11y="featured-icons">
+<h3>Built in <span class="sg-a11y__sub">(comes with components.css, nothing to add)</span></h3>
+<ul>
+<li>Decorative only: no focus, no hover, nothing to click</li>
+</ul>
+<h3>Notes</h3>
+<ul>
+<li>Decorative, so it's exempt from 3:1. If an icon ever has to carry meaning on its own, use a status icon with a 700-step color and a label instead.</li>
+</ul>
+<h3>Keyboard</h3>
+<ul>
+<li>Not a Tab stop and nothing happens on click.</li>
+</ul>
+<h3>Screen readers</h3>
+<ul>
+<li>Always <code>aria-hidden="true"</code>: the heading or text beside it carries the meaning (1.1.1).</li>
+</ul>
+<h3>Don't</h3>
+<ul>
+<li>Don't use a featured icon as a button.</li>
+</ul>
+<h3>Accessible code</h3>
+<pre data-sg-a11y-code>&lt;div class=&quot;cc-featured-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg focusable=&quot;false&quot; …&gt;&lt;/svg&gt;&lt;/div&gt;
+&lt;h2&gt;No orders yet&lt;/h2&gt;</pre>
+<p>See the <a class="cc-link cc-link--inline" href="#accessibility">Accessibility</a> page for the rules every component follows.</p>
+</template>
+<template data-sg-a11y="filter-bar">
+<h3>Built in <span class="sg-a11y__sub">(comes with components.css, nothing to add)</span></h3>
+<ul>
+<li>Uses the dropdown, button and link styles, so it inherits their focus rings, sizes and high contrast outlines (2.4.7, 2.5.8)</li>
+<li>Wraps to new lines on narrow screens instead of scrolling sideways (1.4.10)</li>
+<li>Reduced motion: transitions and animations turn off when the device asks for less motion (2.3.3)</li>
+</ul>
+<h3>Notes</h3>
+<ul>
+<li>The count is part of the button's name ("Area, 2 chosen"), not only a visual badge.</li>
+<li>Announce the new result count in a polite live region after Apply filters (4.1.3).</li>
+<li>The bar wraps at 320px wide (1.4.10).</li>
+</ul>
+<h3>Keyboard</h3>
+<ul>
+<li>The Filter button toggles the bar: <code>aria-expanded</code> and <code>aria-controls</code>. Focus stays on it.</li>
+<li>Each filter dropdown follows Dropdown keys; Space ticks a checkbox and keeps the menu open.</li>
+</ul>
+<h3>Screen readers</h3>
+<ul>
+<li>Checkbox rows in each menu sit in a <code>&lt;fieldset&gt;</code> with a hidden <code>&lt;legend&gt;</code> ("Area filter").</li>
+</ul>
+<h3>Don't</h3>
+<ul>
+<li>Don't apply filters on every tick without saying so; the table only changes on Apply filters (3.2.2).</li>
+</ul>
+<h3>Accessible code</h3>
+<pre data-sg-a11y-code>&lt;button type=&quot;button&quot; class=&quot;cc-btn cc-btn--secondary cc-filter-toggle&quot;
+        aria-expanded=&quot;true&quot; aria-controls=&quot;log-filters&quot;&gt;Filter&lt;/button&gt;
+&lt;div class=&quot;cc-filter-bar&quot; id=&quot;log-filters&quot;&gt;
+  &lt;div class=&quot;cc-filter-bar__filters&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;cc-btn cc-btn--secondary cc-btn--sm&quot; aria-haspopup=&quot;true&quot; aria-expanded=&quot;false&quot;&gt;
+      Area &lt;span class=&quot;cc-dropdown__count&quot; aria-hidden=&quot;true&quot;&gt;2&lt;/span&gt;&lt;span class=&quot;cc-sr-only&quot;&gt;, 2 chosen&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;cc-filter-bar__actions&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;cc-link cc-link-btn&quot;&gt;Clear all&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;cc-btn cc-btn--primary cc-btn--sm&quot;&gt;Apply filters&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;cc-sr-only&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;48 results&lt;/div&gt;</pre>
+<p>See the <a class="cc-link cc-link--inline" href="#accessibility">Accessibility</a> page for the rules every component follows.</p>
+</template>
+<template data-sg-a11y="icon-buttons">
+<h3>Built in <span class="sg-a11y__sub">(comes with components.css, nothing to add)</span></h3>
+<ul>
+<li>Keyboard focus ring: <code>--ring-focus</code> (2px <code>--blue-400</code>) on <code>:focus-visible</code> only, so mouse clicks don't flash it (2.4.7, 1.4.11)</li>
+<li>Targets: 32 / 36 / 40 / 44px buttons and 32 / 36 / 44px icon buttons, all above the 24 × 24px minimum (2.5.8)</li>
+<li>Text and icon contrast pass on every style, including hover; destructive uses <code>--error-700</code> (1.4.3, 1.4.11)</li>
+<li>Windows high contrast mode: real outlines replace the ring and the edges, which would otherwise disappear</li>
+<li>Reduced motion: transitions and animations turn off when the device asks for less motion (2.3.3)</li>
+</ul>
+<h3>Notes</h3>
+<ul>
+<li>Nothing interactive goes below 24×24px (2.5.8). The smallest button is 32px.</li>
+<li>Every button shows <code>--ring-focus</code> on keyboard focus: a 2px <code>--blue-400</code> ring at 3.82:1 on white (2.4.7, 1.4.11).</li>
+<li>Disabled buttons are exempt from text contrast (1.4.3). Use <code>aria-disabled="true"</code> instead of <code>disabled</code> when people need to reach the button and hear why it's off (it keeps the focus ring).</li>
+<li>Destructive buttons use <code>--error-700</code> (6.57:1 behind white text, and as text on white), because <code>--error-500</code> is only 3.76:1.</li>
+</ul>
+<h3>Keyboard</h3>
+<ul>
+<li>Native <code>&lt;button type="button"&gt;</code> gives Enter and Space for free. Never use a <code>&lt;div&gt;</code> or <code>&lt;a&gt;</code> without <code>href</code> as a button.</li>
+<li>Links (<code>&lt;a href&gt;</code>) go somewhere; buttons do something (4.1.2).</li>
+</ul>
+<h3>Screen readers</h3>
+<ul>
+<li>Icons inside a labelled button get <code>aria-hidden="true"</code>.</li>
+<li>The icon button's <code>aria-label</code> names the action and what it acts on; repeated buttons in a table name their row.</li>
+<li>The visible label is the start of the accessible name, so voice control ("click Place order") works (2.5.3).</li>
+<li>While saving, keep the label and add <code>aria-busy="true"</code> and <code>aria-disabled="true"</code>; announce the result in a live region.</li>
+</ul>
+<h3>Don't</h3>
+<ul>
+<li>Don't disable a submit button to show a form is incomplete; let people submit and show the errors (3.3.1). The code-entry button is the agreed exception.</li>
+<li>Don't use "Click here" or a bare "Submit"; say what happens.</li>
+</ul>
+<h3>Accessible code</h3>
+<pre data-sg-a11y-code>&lt;button type=&quot;button&quot; class=&quot;cc-btn cc-btn--primary&quot;&gt;
+  &lt;svg aria-hidden=&quot;true&quot; focusable=&quot;false&quot; …&gt;&lt;/svg&gt;
+  Place order
+&lt;/button&gt;
+
+&lt;button type=&quot;button&quot; class=&quot;cc-icon-btn cc-icon-btn--xs&quot; aria-label=&quot;More actions for CC-2026-04-0421&quot;&gt;
+  &lt;svg aria-hidden=&quot;true&quot; focusable=&quot;false&quot; …&gt;&lt;/svg&gt;
+&lt;/button&gt;
+
+&lt;!-- Reachable, explains itself, still announced as unavailable --&gt;
+&lt;button type=&quot;button&quot; class=&quot;cc-btn cc-btn--primary&quot; aria-disabled=&quot;true&quot; aria-describedby=&quot;dl-why&quot;&gt;Download&lt;/button&gt;
+&lt;p id=&quot;dl-why&quot; class=&quot;cc-hint&quot;&gt;Available once the credential is valid.&lt;/p&gt;</pre>
+<p>See the <a class="cc-link cc-link--inline" href="#accessibility">Accessibility</a> page for the rules every component follows.</p>
+</template>
+<template data-sg-a11y="inputs">
+<h3>Built in <span class="sg-a11y__sub">(comes with components.css, nothing to add)</span></h3>
+<ul>
+<li>Field focus: a tight 2px <code>--blue-600</code> ring outside the 1px edge; <code>--error-500</code> when the field has <code>aria-invalid="true"</code> (2.4.7, 1.4.11)</li>
+<li>Inset border, so the error edge doesn't shift the layout</li>
+<li>Field edges pass 3:1 and placeholder text is <code>--gray-500</code> (1.4.11, 1.4.3)</li>
+<li>Fields are 40px (36px small) tall (2.5.8)</li>
+<li>Windows high contrast mode: real outlines replace the ring and the edges, which would otherwise disappear</li>
+</ul>
+<h3>Notes</h3>
+<ul>
+<li>An error is shown by its border and its text, never by color alone.</li>
+<li>Placeholders use <code>--gray-500</code> (4.56:1 on white), never <code>--gray-400</code> (2.47:1), so they meet 4.5:1 (WCAG 1.4.3). Keep inputs on a white fill so the placeholder keeps that contrast.</li>
+<li>Selects and field dropdowns are identified by their arrow and their text, so they rest on the lighter <code>--gray-300</code> edge. Text boxes and textareas have nothing else that marks them, so they keep <code>--border-input</code>.</li>
+<li>The <code>--border-input</code> border is 3.17:1 on white and 3.04:1 on <code>--gray-50</code>, so the field meets 3:1 for non-text contrast (WCAG 1.4.11). Don't place inputs on <code>--gray-100</code> or darker (2.91:1).</li>
+<li>Disabled inputs are exempt from 3:1, so they keep the lighter <code>--gray-300</code> border.</li>
+<li>The <code>--error-500</code> border is 3.76:1 on white, and the <code>--blue-600</code> focus edge is 5.46:1. Both pass the 3:1 rule for non-text contrast, and going from a 1px gray edge to a 2px blue one makes focus easy to see (WCAG 2.4.7).</li>
+<li>Fields use the darker <code>--blue-600</code> edge, not <code>--ring-focus</code> (the lighter <code>--blue-400</code> ring used on buttons, links, cards and checkboxes).</li>
+</ul>
+<ul>
+<li>After a failed submit, move focus to the first field with an error (3.3.1). Error text says how to fix it (3.3.3).</li>
+<li>Don't ask for the same thing twice in one flow; prefill it or offer "Same as shipping" (3.3.7).</li>
+</ul>
+<h3>Keyboard</h3>
+<ul>
+<li>Tab moves between fields in visual order. Search fields with a clear button: the clear button is a Tab stop named "Clear search" and returns focus to the field.</li>
+</ul>
+<h3>Screen readers</h3>
+<ul>
+<li><code>&lt;label for&gt;</code> and <code>id</code>, help and error in <code>aria-describedby</code>, <code>aria-invalid="true"</code> on error.</li>
+<li>Required fields: <code>required</code> plus "(required)" or an asterisk explained above the form.</li>
+<li>Add <code>autocomplete</code> on personal fields (<code>name</code>, <code>email</code>, <code>tel</code>, <code>street-address</code>, <code>postal-code</code>) so browsers can fill them (1.3.5).</li>
+</ul>
+<h3>Don't</h3>
+<ul>
+<li>Don't use the placeholder as the label.</li>
+<li>Don't block paste in any field, including passwords and codes (3.3.8).</li>
+</ul>
+<h3>Accessible code</h3>
+<pre data-sg-a11y-code>&lt;div class=&quot;cc-field&quot;&gt;
+  &lt;label class=&quot;cc-label&quot; for=&quot;zip&quot;&gt;ZIP code&lt;/label&gt;
+  &lt;input id=&quot;zip&quot; class=&quot;cc-input&quot; name=&quot;zip&quot; autocomplete=&quot;postal-code&quot; inputmode=&quot;numeric&quot;
+         required aria-invalid=&quot;true&quot; aria-describedby=&quot;zip-err&quot;&gt;
+  &lt;span id=&quot;zip-err&quot; class=&quot;cc-hint cc-hint--error&quot;&gt;Enter a valid 5-digit ZIP code.&lt;/span&gt;
+&lt;/div&gt;</pre>
+<p>See the <a class="cc-link cc-link--inline" href="#accessibility">Accessibility</a> page for the rules every component follows.</p>
+</template>
+<template data-sg-a11y="links">
+<h3>Built in <span class="sg-a11y__sub">(comes with components.css, nothing to add)</span></h3>
+<ul>
+<li>Keyboard focus ring: <code>--ring-focus</code> (2px <code>--blue-400</code>) on <code>:focus-visible</code> only, so mouse clicks don't flash it (2.4.7, 1.4.11)</li>
+<li><code>cc-link</code> is <code>--blue-800</code> (passes 4.5:1 on white) and semibold, so it isn't marked by color alone (1.4.3, 1.4.1)</li>
+<li><code>cc-link--inline</code> (links inside a sentence) is underlined (1.4.1)</li>
+<li><code>cc-link-btn</code> and <code>cc-toast__action</code> are at least 24px tall (2.5.8)</li>
+<li>Windows high contrast mode: real outlines replace the ring and the edges, which would otherwise disappear</li>
+</ul>
+<h3>Notes</h3>
+<ul>
+<li><code>cc-link</code> goes somewhere (<code>&lt;a href&gt;</code>); <code>cc-link-btn</code> does something (<code>&lt;button type="button"&gt;</code>). Don't swap them (4.1.2).</li>
+</ul>
+<h3>Keyboard</h3>
+<ul>
+<li>Links are Tab stops and open with Enter (2.1.1). Never put a click handler on an <code>&lt;a&gt;</code> without <code>href</code>.</li>
+</ul>
+<h3>Screen readers</h3>
+<ul>
+<li>The link text says where it goes on its own: "View credential", not "Click here" or "Learn more" (2.4.4). Repeated links in a table name their row, with hidden words if needed.</li>
+<li>A link that opens a new tab says so ("opens in a new tab"), in visible or hidden text (3.2.5, best practice).</li>
+</ul>
+<h3>Don't</h3>
+<ul>
+<li>Don't use a muted link (<code>cc-link--muted</code>) for the only way to do something important.</li>
+</ul>
+<h3>Accessible code</h3>
+<pre data-sg-a11y-code>&lt;a class=&quot;cc-link&quot; href=&quot;/credentials/CC-2026-04-0421&quot;&gt;View credential&lt;span class=&quot;sg-sr&quot;&gt; for CC-2026-04-0421&lt;/span&gt;&lt;/a&gt;
+
+&lt;p&gt;Your code expires in 10 minutes. &lt;a class=&quot;cc-link cc-link--inline&quot; href=&quot;/help/codes&quot;&gt;Get a new code&lt;/a&gt;.&lt;/p&gt;
+
+&lt;button type=&quot;button&quot; class=&quot;cc-link-btn cc-link&quot;&gt;Clear all&lt;/button&gt;</pre>
+</template>
+<template data-sg-a11y="option-cards">
+<h3>Built in <span class="sg-a11y__sub">(comes with components.css, nothing to add)</span></h3>
+<ul>
+<li>The whole card is the radio's label and click target (2.5.8)</li>
+<li>Keyboard focus on the radio rings the whole card (2.4.7)</li>
+<li>Selected card: blue edge, tint and a filled radio, not color alone (1.4.1)</li>
+<li>Native radio, so arrow keys and checked state come from the browser</li>
+<li>Windows high contrast mode: real outlines replace the ring and the edges, which would otherwise disappear</li>
+<li>Reduced motion: transitions and animations turn off when the device asks for less motion (2.3.3)</li>
+</ul>
+<h3>Notes</h3>
+<ul>
+<li>The card is identified by its text, so the resting gray-200 border doesn't need 3:1 (WCAG 1.4.11). The <strong>selected</strong> state must differ from unselected by at least 3:1: <code>--blue-600</code> is 4.54:1 against the resting <code>--border-primary</code> and 3.79:1 against the hover <code>--border-strong</code>, and 5.46:1 on white.</li>
+<li>Selected isn't shown by color alone: the radio fills and the card tints too (1.4.1).</li>
+<li>Radios keep a <code>--gray-500</code> boundary (4.56:1 on white, 4.36:1 on the gray-50 hover) so an unselected card's state is visible.</li>
+<li>Meta text uses <code>--fg-secondary</code> because the card can be white, gray-50 or blue-50; <code>--fg-tertiary</code> fails on the tints.</li>
+<li>Native radios give arrow-key movement inside the group and one Tab stop. Focus shows <code>--ring-focus</code> on the card.</li>
+<li>Hover doesn't need 3:1: it's an extra cue for mouse users.</li>
+</ul>
+<h3>Screen readers</h3>
+<ul>
+<li>The <code>&lt;legend&gt;</code> names the choice; each card's title is the radio's label and the meta text is linked with <code>aria-describedby</code>.</li>
+</ul>
+<h3>Accessible code</h3>
+<pre data-sg-a11y-code>&lt;fieldset class=&quot;cc-option-group&quot;&gt;
+  &lt;legend class=&quot;cc-option-group__legend&quot;&gt;Processing time&lt;/legend&gt;
+  &lt;label class=&quot;cc-option-card&quot;&gt;
+    &lt;input type=&quot;radio&quot; class=&quot;cc-option-card__input&quot; name=&quot;speed&quot; value=&quot;rush&quot; aria-describedby=&quot;rush-meta&quot;&gt;
+    &lt;span class=&quot;cc-option-card__body&quot;&gt;
+      &lt;span class=&quot;cc-option-card__title&quot;&gt;Rush &lt;span class=&quot;cc-badge cc-badge--brand&quot;&gt;Fastest&lt;/span&gt;&lt;/span&gt;
+      &lt;span class=&quot;cc-option-card__meta&quot; id=&quot;rush-meta&quot;&gt;Ships in 1 business day&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class=&quot;cc-option-card__end&quot;&gt;$25.00&lt;/span&gt;
+  &lt;/label&gt;
+&lt;/fieldset&gt;</pre>
+<p>See the <a class="cc-link cc-link--inline" href="#accessibility">Accessibility</a> page for the rules every component follows.</p>
+</template>
+<template data-sg-a11y="settings-group">
+<h3>Built in <span class="sg-a11y__sub">(comes with components.css, nothing to add)</span></h3>
+<ul>
+<li>Rows use the link row, switch and button styles, so they inherit focus rings, 24px+ targets and high contrast outlines (2.4.7, 2.5.8)</li>
+<li>Status uses words (On, Off, Needs setup) beside the dot, not color alone (1.4.1)</li>
+<li>Reduced motion: transitions and animations turn off when the device asks for less motion (2.3.3)</li>
+</ul>
+<h3>Notes</h3>
+<ul>
+<li>Rows stack (label above control, full width) below 640px, so nothing scrolls sideways at 320px (WCAG 1.4.10).</li>
+<li>A muted group is still readable: muting is a hint, never the only sign that a section is off. Keep the section's On/Off status in text.</li>
+</ul>
+<h3>Keyboard</h3>
+<ul>
+<li>Edit and Save are buttons in the group header. After Save, focus stays on the button and a toast confirms (4.1.3). After Cancel, focus returns to Edit.</li>
+</ul>
+<h3>Screen readers</h3>
+<ul>
+<li>The group title is a heading; wrap the rows in <code>&lt;section aria-labelledby&gt;</code> so the group is a named region.</li>
+</ul>
+<h3>Don't</h3>
+<ul>
+<li>Don't show disabled controls as the view-mode value; show text.</li>
+</ul>
+<h3>Accessible code</h3>
+<pre data-sg-a11y-code>&lt;section class=&quot;cc-setting-group&quot; aria-labelledby=&quot;hold-h&quot;&gt;
+  &lt;h2 class=&quot;cc-setting-group__title&quot; id=&quot;hold-h&quot;&gt;Hold management&lt;/h2&gt;
+  &lt;div class=&quot;cc-setting-row&quot;&gt;
+    &lt;div class=&quot;cc-setting-row__text&quot;&gt;
+      &lt;label class=&quot;cc-setting-row__label&quot; for=&quot;hold-sw&quot; id=&quot;hold-lbl&quot;&gt;Batch held orders&lt;/label&gt;
+      &lt;p class=&quot;cc-setting-row__help&quot; id=&quot;hold-help&quot;&gt;Batches orders on hold on a schedule, only when 6 or more documents are on hold.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;cc-setting-row__control cc-setting-row__control--end&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;cc-switch&quot; id=&quot;hold-sw&quot; role=&quot;switch&quot; aria-checked=&quot;true&quot;
+              aria-labelledby=&quot;hold-lbl&quot; aria-describedby=&quot;hold-help&quot;&gt;&lt;/button&gt;
+      &lt;span class=&quot;cc-switch-label&quot; aria-hidden=&quot;true&quot;&gt;On&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</pre>
+<p>See the <a class="cc-link cc-link--inline" href="#accessibility">Accessibility</a> page for the rules every component follows.</p>
+</template>
+<template data-sg-a11y="switch">
+<h3>Built in <span class="sg-a11y__sub">(comes with components.css, nothing to add)</span></h3>
+<ul>
+<li>Keyboard focus ring: <code>--ring-focus</code> (2px <code>--blue-400</code>) on <code>:focus-visible</code> only, so mouse clicks don't flash it (2.4.7, 1.4.11)</li>
+<li>40 × 24px target (2.5.8)</li>
+<li>On and Off differ by knob position and fill, and the On/Off word beside it, not color alone (1.4.1)</li>
+<li>Read-only (<code>aria-readonly</code>) and disabled each have their own look</li>
+<li>Windows high contrast mode: real outlines replace the ring and the edges, which would otherwise disappear</li>
+<li>Reduced motion: transitions and animations turn off when the device asks for less motion (2.3.3)</li>
+</ul>
+<h3>Notes</h3>
+<ul>
+<li>The off track is a light <code>--gray-200</code> fill with a 1px <code>--border-input</code> edge. The edge is 3.17:1 on white, so the control's outline meets 3:1 for non-text contrast (WCAG 1.4.11) while the fill stays light. Don't drop the edge: a light gray fill on its own is under 3:1. The On/Off word beside it carries the state in text. The on track is <code>--blue-600</code> (5.46:1).</li>
+<li>40×24 meets the 24px minimum target (WCAG 2.5.8).</li>
+<li>Screen readers announce it as a switch that is on or off (<code>role="switch"</code>, <code>aria-checked</code>).</li>
+<li>Motion is turned off for people who ask for reduced motion.</li>
+</ul>
+<h3>Keyboard</h3>
+<ul>
+<li>Space and Enter toggle. The change takes effect right away; if it needs saving, use a checkbox instead (3.2.2).</li>
+</ul>
+<h3>Don't</h3>
+<ul>
+<li>Don't change the visible On/Off word without changing <code>aria-checked</code>.</li>
+</ul>
+<h3>Accessible code</h3>
+<pre data-sg-a11y-code>&lt;label for=&quot;notify-sw&quot; id=&quot;notify-lbl&quot;&gt;Email notifications&lt;/label&gt;
+&lt;button type=&quot;button&quot; class=&quot;cc-switch&quot; id=&quot;notify-sw&quot; role=&quot;switch&quot; aria-checked=&quot;false&quot; aria-labelledby=&quot;notify-lbl&quot;&gt;&lt;/button&gt;
+&lt;span class=&quot;cc-switch-label&quot; aria-hidden=&quot;true&quot;&gt;Off&lt;/span&gt;</pre>
+<p>See the <a class="cc-link cc-link--inline" href="#accessibility">Accessibility</a> page for the rules every component follows.</p>
+</template>
+<template data-sg-a11y="table-loading">
+<h3>Built in <span class="sg-a11y__sub">(comes with components.css, nothing to add)</span></h3>
+<ul>
+<li>Skeleton shimmer stops when reduced motion is on (2.3.3)</li>
+<li>Re-sorting keeps rows at full strength (no fading), so text stays above 4.5:1 (1.4.3)</li>
+<li>Windows high contrast mode: real outlines replace the ring and the edges, which would otherwise disappear</li>
+</ul>
+<h3>Notes</h3>
+<ul>
+<li>Reduced motion stops the shimmer, bar and spinner (built into <code>bundle.css</code>). Loading indicators are allowed to move under 2.2.2.</li>
+</ul>
+<h3>Keyboard</h3>
+<ul>
+<li>Loading never moves focus. If focus was on a sort button, it stays there.</li>
+</ul>
+<h3>Screen readers</h3>
+<ul>
+<li><code>aria-busy="true"</code> on the table while it loads; skeletons, the bar and the spinner are <code>aria-hidden="true"</code>.</li>
+<li>One polite <code>role="status"</code> region says "Loading records", then the result (4.1.3).</li>
+</ul>
+<h3>Don't</h3>
+<ul>
+<li>Don't announce every skeleton row; one status message is enough.</li>
+</ul>
+<h3>Accessible code</h3>
+<pre data-sg-a11y-code>&lt;table aria-busy=&quot;true&quot; aria-describedby=&quot;tbl-status&quot;&gt;…&lt;/table&gt;
+&lt;div class=&quot;cc-table-progress&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;tbl-status&quot; class=&quot;cc-sr-only&quot; role=&quot;status&quot;&gt;Loading records&lt;/div&gt;
+&lt;!-- when done: aria-busy=&quot;false&quot;, status text &quot;25 records&quot; --&gt;</pre>
+<p>See the <a class="cc-link cc-link--inline" href="#accessibility">Accessibility</a> page for the rules every component follows.</p>
+</template>
+<template data-sg-a11y="table-sort">
+<h3>Built in <span class="sg-a11y__sub">(comes with components.css, nothing to add)</span></h3>
+<ul>
+<li>Keyboard focus ring: <code>--ring-focus</code> (2px <code>--blue-400</code>) on <code>:focus-visible</code> only, so mouse clicks don't flash it (2.4.7, 1.4.11)</li>
+<li>Header buttons are at least 40px tall (2.5.8)</li>
+<li>The sorted column darkens its text and the arrow for its direction, not color alone (1.4.1); chevrons always show on touch screens, where there's no hover</li>
+<li>Windows high contrast mode: real outlines replace the ring and the edges, which would otherwise disappear</li>
+</ul>
+<h3>Notes</h3>
+<ul>
+<li>Row hover is decoration; selection and focus need their own visible state.</li>
+</ul>
+<h3>Keyboard</h3>
+<ul>
+<li>Sort headers are <code>&lt;button&gt;</code>s inside the <code>th</code>; Enter or Space sorts.</li>
+<li>Row actions are xs icon buttons in a fixed column, so Tab order goes row by row.</li>
+<li>When the table is wider than the screen, its scroll wrapper is focusable (<code>tabindex="0"</code>) so keyboard users can scroll it (2.1.1). Tables are exempt from reflow (1.4.10), the rest of the page isn't.</li>
+</ul>
+<h3>Screen readers</h3>
+<ul>
+<li>A real <code>&lt;table&gt;</code> with a <code>&lt;caption&gt;</code> (it can be <code>cc-sr-only</code>), <code>th scope="col"</code> headers and the order number as <code>th scope="row"</code> (1.3.1).</li>
+<li><code>aria-sort</code> on the sorted <code>th</code> only; the others can leave it out. Announce the new order ("Sorted by date, newest first") in a polite live region.</li>
+<li>Status is a badge with a word, not just a colored dot.</li>
+</ul>
+<h3>Don't</h3>
+<ul>
+<li>Don't make a whole row clickable without a real link in it; put the link on the order number.</li>
+</ul>
+<h3>Accessible code</h3>
+<pre data-sg-a11y-code>&lt;div class=&quot;table-scroll&quot; role=&quot;region&quot; aria-labelledby=&quot;orders-cap&quot; tabindex=&quot;0&quot;&gt;
+  &lt;table&gt;
+    &lt;caption id=&quot;orders-cap&quot; class=&quot;cc-sr-only&quot;&gt;Orders, sorted by date, newest first&lt;/caption&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;col&quot;&gt;Order&lt;/th&gt;
+        &lt;th scope=&quot;col&quot; aria-sort=&quot;descending&quot;&gt;
+          &lt;button type=&quot;button&quot; class=&quot;cc-th-sort is-desc&quot;&gt;Date &lt;span class=&quot;cc-th-sort__icon&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/span&gt;&lt;/button&gt;
+        &lt;/th&gt;
+        &lt;th scope=&quot;col&quot;&gt;Status&lt;/th&gt;
+        &lt;th scope=&quot;col&quot;&gt;&lt;span class=&quot;cc-sr-only&quot;&gt;Actions&lt;/span&gt;&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;row&quot;&gt;&lt;a class=&quot;cc-link&quot; href=&quot;/orders/CC-2026-04-0421&quot;&gt;CC-2026-04-0421&lt;/a&gt;&lt;/th&gt;
+        &lt;td&gt;Apr 21, 2026&lt;/td&gt;
+        &lt;td&gt;&lt;span class=&quot;cc-badge cc-badge--success cc-badge--square&quot;&gt;Complete&lt;/span&gt;&lt;/td&gt;
+        &lt;td&gt;&lt;button type=&quot;button&quot; class=&quot;cc-icon-btn cc-icon-btn--xs&quot; aria-label=&quot;More actions for CC-2026-04-0421&quot;&gt;…&lt;/button&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;
+&lt;div class=&quot;cc-sr-only&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;</pre>
+<p>See the <a class="cc-link cc-link--inline" href="#accessibility">Accessibility</a> page for the rules every component follows.</p>
+</template>
+<template data-sg-a11y="tabs">
+<h3>Built in <span class="sg-a11y__sub">(comes with components.css, nothing to add)</span></h3>
+<ul>
+<li>Keyboard focus ring: <code>--ring-focus</code> (2px <code>--blue-400</code>) on <code>:focus-visible</code> only, so mouse clicks don't flash it (2.4.7, 1.4.11)</li>
+<li>Tabs are 40px (at least 34px inside) tall (2.5.8)</li>
+<li>Selected tab: white or blue fill, shadow and darker text, not color alone (1.4.1)</li>
+<li>High contrast mode fills the selected tab with the system highlight color</li>
+<li>Reduced motion: transitions and animations turn off when the device asks for less motion (2.3.3)</li>
+</ul>
+<h3>Notes</h3>
+<ul>
+<li>Buttons with <code>aria-pressed</code> inside a labelled <code>role="group"</code>, so screen readers announce which view is on. If the tabs switch panels in place, use <code>role="tablist"</code>, <code>role="tab"</code> and <code>aria-selected</code> with arrow-key movement instead.</li>
+<li>Text contrast: <code>--gray-600</code> on <code>--gray-50</code> 6.84:1, <code>--gray-900</code> on white 16.9:1, <code>--blue-800</code> on <code>--blue-25</code> 8.0:1. Counts: <code>--blue-700</code> on <code>--blue-50</code> 5.98:1, <code>--gray-700</code> on <code>--gray-100</code> 8.68:1, <code>--warning-700</code> on <code>--warning-50</code> 5.2:1.</li>
+<li>Focus shows <code>--ring-focus</code> (3.66:1 on <code>--gray-50</code>).</li>
+<li>Each tab is at least 34px tall, above the 24px target minimum.</li>
+</ul>
+<h3>Keyboard</h3>
+<ul>
+<li>Buttons version: each tab is a Tab stop; Enter or Space switches. Tablist version: Left/Right move, Home/End jump, only the selected tab is a Tab stop.</li>
+</ul>
+<h3>Screen readers</h3>
+<ul>
+<li>Counts are part of the button's text, so they're read ("Enabled 207"). Add hidden words if the number alone is unclear.</li>
+</ul>
+<p>See the <a class="cc-link cc-link--inline" href="#accessibility">Accessibility</a> page for the rules every component follows.</p>
+</template>
+<template data-sg-a11y="toasts">
+<h3>Built in <span class="sg-a11y__sub">(comes with components.css, nothing to add)</span></h3>
+<ul>
+<li>Each type pairs its color with an icon and a title (1.4.1)</li>
+<li>Actions are at least 24px tall and the close button is 32px (2.5.8), with focus rings (2.4.7)</li>
+<li>High contrast mode draws a border around the toast</li>
+<li>Reduced motion: transitions and animations turn off when the device asks for less motion (2.3.3)</li>
+</ul>
+<h3>Notes</h3>
+<ul>
+<li>4.1.3 Status Messages: the live containers announce new toasts without focus moving.</li>
+<li>2.2.1 Timing: toasts with actions don't time out, and the 6s timer pauses on hover and focus.</li>
+</ul>
+<h3>Keyboard</h3>
+<ul>
+<li>Toasts never take focus. Their action and Dismiss buttons are reachable by Tab; F6 or a shortcut isn't required.</li>
+<li>Toasts sit below the sticky header and never cover the focused control (2.4.11).</li>
+</ul>
+<h3>Screen readers</h3>
+<ul>
+<li>The region and its two live containers exist from page load; add the toast inside them so it's announced (4.1.3). Success in polite, errors in assertive.</li>
+<li>The icon is <code>aria-hidden="true"</code>; the title says what happened.</li>
+</ul>
+<h3>Don't</h3>
+<ul>
+<li>Don't put the only way to do something in a toast (Undo should also be possible from the page).</li>
+</ul>
+<h3>Accessible code</h3>
+<pre data-sg-a11y-code>&lt;div class=&quot;cc-toast-region&quot;&gt;
+  &lt;div aria-live=&quot;polite&quot;&gt;
+    &lt;div class=&quot;cc-toast&quot;&gt;
+      &lt;span class=&quot;cc-toast__icon&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/span&gt;
+      &lt;div class=&quot;cc-toast__body&quot;&gt;
+        &lt;p class=&quot;cc-toast__title&quot;&gt;Changes saved&lt;/p&gt;
+        &lt;p class=&quot;cc-toast__desc&quot;&gt;Hold management settings were updated.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;button type=&quot;button&quot; class=&quot;cc-icon-btn cc-icon-btn--xs cc-toast__close&quot; aria-label=&quot;Dismiss notification&quot;&gt;…&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div aria-live=&quot;assertive&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;</pre>
+<p>See the <a class="cc-link cc-link--inline" href="#accessibility">Accessibility</a> page for the rules every component follows.</p>
+</template>
+<template data-sg-a11y="tooltips">
+<h3>Built in <span class="sg-a11y__sub">(comes with components.css, nothing to add)</span></h3>
+<ul>
+<li>Text passes 4.5:1 (1.4.3)</li>
+<li>High contrast mode draws a border around tooltips and toggletips</li>
+</ul>
+<h3>Notes</h3>
+<ul>
+<li>1.4.13: hoverable (the pointer can move onto it), persistent (stays until hover or focus leaves, or Esc) and dismissible (Esc).</li>
+<li>White on <code>--gray-900</code> is 16.9:1.</li>
+</ul>
+<h3>Keyboard</h3>
+<ul>
+<li>Tooltip: shows on keyboard focus, hides on Esc without moving focus. Toggletip: Enter or Space opens and closes; Esc closes and returns focus to the button.</li>
+</ul>
+<h3>Screen readers</h3>
+<ul>
+<li>The tooltip repeats the icon button's <code>aria-label</code> visually; the toggletip's details are announced when opened.</li>
+</ul>
+<h3>Don't</h3>
+<ul>
+<li>Don't put links or buttons in a tooltip; use a toggletip or popover.</li>
+<li>Don't use a tooltip on a disabled button; it can't get focus.</li>
+</ul>
+<h3>Accessible code</h3>
+<pre data-sg-a11y-code>&lt;span class=&quot;cc-tooltip-wrap&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;cc-icon-btn cc-icon-btn--lg&quot; aria-label=&quot;Notifications&quot; aria-describedby=&quot;tt-notif&quot;&gt;
+    &lt;svg aria-hidden=&quot;true&quot; focusable=&quot;false&quot; …&gt;&lt;/svg&gt;
+  &lt;/button&gt;
+  &lt;span class=&quot;cc-tooltip&quot; role=&quot;tooltip&quot; id=&quot;tt-notif&quot;&gt;Notifications&lt;/span&gt;
+&lt;/span&gt;
+
+&lt;button type=&quot;button&quot; class=&quot;cc-icon-btn cc-icon-btn--xs&quot; aria-label=&quot;Shipping details&quot;
+        aria-expanded=&quot;false&quot; aria-controls=&quot;tg-ship&quot;&gt;…&lt;/button&gt;
+&lt;div class=&quot;cc-toggletip&quot; id=&quot;tg-ship&quot; hidden&gt;&lt;p aria-live=&quot;polite&quot;&gt;Paper copies ship by USPS Priority Mail.&lt;/p&gt;&lt;/div&gt;</pre>
+<p>See the <a class="cc-link cc-link--inline" href="#accessibility">Accessibility</a> page for the rules every component follows.</p>
+</template>
+<template data-sg-a11y="underline-tabs">
+<h3>Built in <span class="sg-a11y__sub">(comes with components.css, nothing to add)</span></h3>
+<ul>
+<li>Keyboard focus ring: <code>--ring-focus</code> (2px <code>--blue-400</code>) on <code>:focus-visible</code> only, so mouse clicks don't flash it (2.4.7, 1.4.11) (inset, so it isn't clipped)</li>
+<li>Selected tab: 2px underline plus darker text, not color alone (1.4.1)</li>
+<li>Wraps on narrow screens (1.4.10)</li>
+<li>High contrast mode fills the selected tab with the system highlight color</li>
+<li>Reduced motion: transitions and animations turn off when the device asks for less motion (2.3.3)</li>
+</ul>
+<h3>Notes</h3>
+<ul>
+<li>Selected text is 6.4:1 and unselected text 7.1:1 on white (WCAG 1.4.3). The selected state is shown by color, weight of the line and <code>aria-selected</code>, never by color alone (1.4.1).</li>
+<li>The 2px <code>--blue-600</code> line is 5.46:1 against white (1.4.11).</li>
+<li>Left and right arrow keys move between tabs.</li>
+</ul>
+<h3>Keyboard</h3>
+<ul>
+<li>Only the selected tab is a Tab stop (<code>tabindex="0"</code>, others <code>-1</code>). Left/Right move and select; Home/End jump to the first and last tab. Tab then moves into the panel.</li>
+</ul>
+<h3>Screen readers</h3>
+<ul>
+<li>The panel has <code>aria-labelledby</code> its tab; each tab <code>aria-controls</code> its panel.</li>
+</ul>
+<h3>Don't</h3>
+<ul>
+<li>Don't use tabs for steps in a flow; use a stepper or separate pages.</li>
+</ul>
+<h3>Accessible code</h3>
+<pre data-sg-a11y-code>&lt;div class=&quot;cc-utabs&quot; role=&quot;tablist&quot; aria-label=&quot;Address type&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;cc-utabs__tab&quot; role=&quot;tab&quot; id=&quot;t-cred&quot; aria-selected=&quot;true&quot; aria-controls=&quot;p-cred&quot; tabindex=&quot;0&quot;&gt;Credentials&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;cc-utabs__tab&quot; role=&quot;tab&quot; id=&quot;t-cov&quot; aria-selected=&quot;false&quot; aria-controls=&quot;p-cov&quot; tabindex=&quot;-1&quot;&gt;Covers&lt;/button&gt;
+&lt;/div&gt;
+&lt;div role=&quot;tabpanel&quot; id=&quot;p-cred&quot; aria-labelledby=&quot;t-cred&quot; tabindex=&quot;0&quot;&gt;…&lt;/div&gt;
+&lt;div role=&quot;tabpanel&quot; id=&quot;p-cov&quot; aria-labelledby=&quot;t-cov&quot; tabindex=&quot;0&quot; hidden&gt;…&lt;/div&gt;</pre>
+<p>See the <a class="cc-link cc-link--inline" href="#accessibility">Accessibility</a> page for the rules every component follows.</p>
+</template>
+<!-- a11y:end -->
 </div>
 
 <script>
@@ -1364,7 +2376,7 @@
   function clean(el) {
     const c = el.cloneNode(true);
     c.querySelectorAll('[data-sg-state]').forEach(n => n.removeAttribute('data-sg-state'));
-    [c, ...c.querySelectorAll('*')].forEach(n => { n.removeAttribute('data-sg-example'); n.removeAttribute('data-sg-self'); if (n.getAttribute('tabindex') === '-1') n.removeAttribute('tabindex'); });
+    [c, ...c.querySelectorAll('*')].forEach(n => { [...n.attributes].filter(a => a.name.startsWith('data-sg-code-')).forEach(a => { n.setAttribute(a.name.slice(13), a.value); n.removeAttribute(a.name); }); /* attributes the live demo can't carry (aria-modal would hide the page) */ n.removeAttribute('data-sg-example'); n.removeAttribute('data-sg-self'); if (n.getAttribute('tabindex') === '-1') n.removeAttribute('tabindex'); });
     return c;
   }
   function fmt(node, depth) {
@@ -1547,11 +2559,13 @@
     sec.appendChild(panel);
     autoStates(sec, panel);
     const name = (sec.querySelector('h2') || {}).textContent || id;
+    const a11ySrc = document.querySelector('template[data-sg-a11y="' + id + '"]');
     // Tabs
     const bar = document.createElement('div'); bar.className = 'sg-view';
     bar.innerHTML = '<div class="cc-tabs" role="tablist" aria-label="' + name + ' view">' +
       '<button type="button" class="cc-tabs__tab" role="tab" id="' + id + '-tab-preview" aria-controls="' + id + '-preview" aria-selected="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.42 12.71a1 1 0 0 1 0-.71 10.75 10.75 0 0 1 19.16 0 1 1 0 0 1 0 .71 10.75 10.75 0 0 1-19.16 0"/><circle cx="12" cy="12" r="3"/></svg>Preview</button>' +
-      '<button type="button" class="cc-tabs__tab" role="tab" id="' + id + '-tab-code" aria-controls="' + id + '-code" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>Code</button></div>';
+      '<button type="button" class="cc-tabs__tab" role="tab" id="' + id + '-tab-code" aria-controls="' + id + '-code" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>Code</button>' +
+      (a11ySrc ? '<button type="button" class="cc-tabs__tab" role="tab" id="' + id + '-tab-a11y" aria-controls="' + id + '-a11y" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="4" r="1"/><path d="m18 19 1-7-6 1"/><path d="m5 8 3-3 5.5 3-2.36 3.5"/><path d="M4.24 14.5a5 5 0 0 0 6.88 6"/><path d="M13.76 17.5a5 5 0 0 0-6.88-6"/></svg>Accessibility</button>' : '') + '</div>';
     /* The tabs sit to the right of the section heading, like the component cards in Claude Design. */
     const h2 = sec.querySelector(':scope > h2');
     if (h2) { const head = document.createElement('div'); head.className = 'sg-head'; h2.before(head); head.append(h2, bar); } else panel.before(bar);
@@ -1579,10 +2593,30 @@
     }
     const tt = tokenTables(sec); if (tt) code.appendChild(tt);
     panel.after(code);
+    // Accessibility in the copied markup: list the roles, names and states so nobody drops them.
+    const attrs = [...new Set(blocks.map(b => b.html).join('\n').match(/\b(role|aria-[a-z]+|alt|for|scope|inputmode|autocomplete|tabindex)(?==)|type="button"/g) || [])];
+    let a11y = null;
+    if (a11ySrc) {
+      a11y = document.createElement('div'); a11y.className = 'sg-panel sg-a11y'; a11y.id = id + '-a11y'; a11y.hidden = true;
+      a11y.setAttribute('role', 'tabpanel'); a11y.setAttribute('aria-labelledby', id + '-tab-a11y');
+      a11y.appendChild(a11ySrc.content.cloneNode(true));
+      // The "Built in" heading and its list go in a green box: that part ships with components.css.
+      const bh = [...a11y.querySelectorAll('h3')].find(h => /^Built in/.test(h.textContent));
+      if (bh) { const box = document.createElement('div'); box.className = 'sg-a11y__built'; bh.before(box); box.appendChild(bh); const ul = box.nextElementSibling; if (ul && ul.tagName === 'UL') box.appendChild(ul); }
+      a11y.querySelectorAll('pre[data-sg-a11y-code]').forEach(pre => { const h = pre.previousElementSibling; const label = h && h.tagName === 'H3' ? h.textContent : 'Accessible code'; if (h && h.tagName === 'H3') h.remove(); pre.replaceWith(codeBlock(label, pre.textContent, 'HTML')); });
+      code.after(a11y);
+    }
+    if (attrs.length) {
+      const note = document.createElement('p'); note.className = 'sg-code__a11y';
+      note.innerHTML = '<strong>Accessibility in this markup:</strong> ' + attrs.map(a => '<code>' + a.replace(/"/g, '&quot;') + '</code>').join(' ') + '. Keep them when you copy. ' + (a11y ? '<button type="button" class="cc-link-btn cc-link">What each one does</button>' : '');
+      code.prepend(note);
+      const go = note.querySelector('button'); if (go) go.addEventListener('click', () => show(2, true));
+    }
     // Tab behaviour: click, and arrow keys move between tabs (WAI-ARIA tabs pattern).
     const tabs = [...bar.querySelectorAll('[role="tab"]')];
-    const show = (i, focus) => { tabs.forEach((t, j) => { const on = i === j; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; }); panel.hidden = i !== 0; code.hidden = i !== 1; if (focus) tabs[i].focus(); };
-    tabs.forEach((t, i) => { t.addEventListener('click', () => show(i)); t.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); show((i + 1) % 2, true); } if (e.key === 'Home') { e.preventDefault(); show(0, true); } if (e.key === 'End') { e.preventDefault(); show(1, true); } }); });
+    function show(i, focus) { tabs.forEach((t, j) => { const on = i === j; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; }); panel.hidden = i !== 0; code.hidden = i !== 1; if (a11y) a11y.hidden = i !== 2; if (focus) tabs[i].focus(); }
+    const n = tabs.length;
+    tabs.forEach((t, i) => { t.addEventListener('click', () => show(i)); t.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); show((i + 1) % n, true); } if (e.key === 'ArrowLeft') { e.preventDefault(); show((i + n - 1) % n, true); } if (e.key === 'Home') { e.preventDefault(); show(0, true); } if (e.key === 'End') { e.preventDefault(); show(n - 1, true); } }); });
   }
 
 
