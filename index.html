@@ -2603,7 +2603,10 @@
       // The "Built in" heading and its list go in a green box: that part ships with components.css.
       const bh = [...a11y.querySelectorAll('h3')].find(h => /^Built in/.test(h.textContent));
       if (bh) { const box = document.createElement('div'); box.className = 'sg-a11y__built'; bh.before(box); box.appendChild(bh); const ul = box.nextElementSibling; if (ul && ul.tagName === 'UL') box.appendChild(ul); }
-      a11y.querySelectorAll('pre[data-sg-a11y-code]').forEach(pre => { const h = pre.previousElementSibling; const label = h && h.tagName === 'H3' ? h.textContent : 'Accessible code'; if (h && h.tagName === 'H3') h.remove(); pre.replaceWith(codeBlock(label, pre.textContent, 'HTML')); });
+      /* One place for code: the Code tab. Its examples already carry the roles and ARIA, so the README's "Accessible code" block isn't repeated here. */
+      a11y.querySelectorAll('pre[data-sg-a11y-code]').forEach(pre => { const h = pre.previousElementSibling; if (h && h.tagName === 'H3') h.remove(); pre.remove(); });
+      const toCode = document.createElement('p'); toCode.className = 'sg-code__a11y'; toCode.innerHTML = '<strong>Copy the markup from the Code tab.</strong> Every example there already includes the roles and attributes above. <button type="button" class="cc-link-btn cc-link">Go to Code</button>';
+      a11y.appendChild(toCode); toCode.querySelector('button').addEventListener('click', () => show(1, true));
       code.after(a11y);
     }
     if (attrs.length) {
