@@ -740,3 +740,19 @@ th:first-child > .cc-th-sort { padding-left: var(--space-5); }
 
 /* 1.4.3: gray-500 is 4.37:1 on the gray-50 chosen row and 4.18:1 on gray-100 hover, so tinted rows use gray-600 */
 .cc-dropdown__option:hover .cc-dropdown__meta, .cc-dropdown__option[aria-selected="true"] .cc-dropdown__meta, .cc-dropdown__option[data-active] .cc-dropdown__meta { color: var(--gray-600); }
+
+/* Breadcrumb: detail pages opened from a list (icon › current page) */
+.cc-breadcrumb { display: flex; align-items: center; gap: var(--space-1); min-height: 28px; font-family: var(--font-body); }
+.cc-breadcrumb__home { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--gray-600); cursor: pointer; transition: background-color 150ms cubic-bezier(0.2, 0.6, 0.2, 1), color 150ms cubic-bezier(0.2, 0.6, 0.2, 1); }
+.cc-breadcrumb__home svg { width: 18px; height: 18px; }
+.cc-breadcrumb__link { display: inline-flex; align-items: center; height: 28px; padding: 0 var(--space-1_5); border-radius: var(--radius-sm); color: var(--gray-600); font: var(--fw-medium) var(--text-sm-size)/var(--text-sm-lh) var(--font-body); text-decoration: none; white-space: nowrap; }
+.cc-breadcrumb__home:hover, .cc-breadcrumb__link:hover { background: var(--gray-100); color: var(--gray-800); }
+.cc-breadcrumb__sep { flex-shrink: 0; width: 16px; height: 16px; color: var(--gray-400); }
+.cc-breadcrumb__current { display: inline-flex; align-items: center; height: 28px; padding: 0 var(--space-2); border-radius: var(--radius-sm); background: var(--gray-100); color: var(--gray-900); font: var(--fw-semibold) var(--text-sm-size)/var(--text-sm-lh) var(--font-body); white-space: nowrap; }
+/* Back: create flows that leave without saving (‹ Cancel) */
+.cc-back { display: inline-flex; align-items: center; gap: var(--space-1); height: 28px; padding: 0 var(--space-2) 0 var(--space-1); border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--gray-700); font: var(--fw-semibold) var(--text-sm-size)/var(--text-sm-lh) var(--font-body); white-space: nowrap; cursor: pointer; transition: background-color 150ms cubic-bezier(0.2, 0.6, 0.2, 1), color 150ms cubic-bezier(0.2, 0.6, 0.2, 1); }
+.cc-back svg { flex-shrink: 0; width: 16px; height: 16px; }
+.cc-back:hover { background: var(--gray-100); color: var(--gray-900); }
+.cc-breadcrumb__home:focus-visible, .cc-breadcrumb__link:focus-visible, .cc-back:focus-visible { outline: none; box-shadow: var(--ring-focus); }
+/* Placement: 16px under the app bar, 12px above the page title */
+.cc-page-crumb { margin: var(--space-4) 0 var(--space-3); }

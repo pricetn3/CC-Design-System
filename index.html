@@ -19,6 +19,14 @@
   .sg-brand__mark { width: 28px; height: 28px; border-radius: var(--radius-md); background: var(--cc-navy); display: grid; place-items: center; color: #fff; font-size: 13px; font-weight: var(--fw-bold); }
   .sg-nav__group { margin: var(--space-6) var(--space-2) var(--space-1_5); font: var(--fw-semibold) var(--text-xs-size)/var(--text-xs-lh) var(--font-body); color: var(--fg-tertiary); text-transform: uppercase; letter-spacing: 0.04em; }
   .sg-nav a { display: block; padding: var(--space-1_5) var(--space-2); border-radius: var(--radius-sm); color: var(--gray-700); text-decoration: none; font: var(--fw-medium) var(--text-sm-size)/var(--text-sm-lh) var(--font-body); }
+  .sg-nav__search { position: relative; margin: var(--space-4) 0 var(--space-1); }
+  .sg-nav__search > svg { position: absolute; left: 10px; top: 50%; width: 16px; height: 16px; transform: translateY(-50%); color: var(--gray-500); pointer-events: none; }
+  .sg-nav__search .cc-input { width: 100%; box-sizing: border-box; padding-left: 32px; padding-right: 32px; }
+  .sg-nav__search kbd { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); min-width: 20px; height: 20px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); font: var(--fw-medium) var(--text-xs-size)/1 var(--font-body); color: var(--gray-600); background: var(--bg-primary); pointer-events: none; }
+  .sg-nav__search:focus-within kbd { display: none; }
+  .sg-nav__none { margin: var(--space-2) var(--space-2) 0; font: var(--fw-regular) var(--text-sm-size)/var(--text-sm-lh) var(--font-body); color: var(--gray-600); }
+  .sg-nav__none:empty { display: none; }
+  .sg-nav [hidden] { display: none !important; }
   .sg-nav a:hover { background: var(--gray-100); color: var(--gray-900); }
   .sg-nav a[aria-current="true"] { background: var(--blue-50); color: var(--blue-700); }
   .sg-nav a:focus-visible { outline: none; box-shadow: var(--ring-focus); }
@@ -74,6 +82,7 @@
     .sg-nav { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border-primary); display: flex; flex-wrap: wrap; gap: var(--space-1); padding: var(--space-4); }
     .sg-brand { width: 100%; margin-bottom: var(--space-2); }
     .sg-nav__group { display: none; }
+    .sg-nav__search { flex-basis: 100%; margin: 0 0 var(--space-1); }
     main { padding: var(--space-8) var(--space-4) var(--space-16); }
     .sg-type { grid-template-columns: 1fr; gap: var(--space-1); }
   }
@@ -134,6 +143,8 @@
 <div class="sg-shell">
   <nav class="sg-nav" aria-label="Style guide sections">
     <div class="sg-brand"><span class="sg-brand__mark">CC</span>Credential Connections</div>
+    <div class="sg-nav__search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input class="cc-input cc-input--sm" type="search" id="sg-nav-q" placeholder="Search" aria-label="Search components" aria-describedby="sg-nav-hint" autocomplete="off"><kbd id="sg-nav-hint" title="Press / to search">/</kbd></div>
+    <p class="sg-nav__none" id="sg-nav-none" role="status" aria-live="polite"></p>
     <div class="sg-nav__group">Foundations</div>
     <a href="#accessibility">Accessibility</a>
     <a href="#color">Color</a>
@@ -158,6 +169,7 @@
     <a href="#option-cards">Option cards</a>
     <a href="#switch">Switch</a>
     <div class="sg-nav__group">Navigation</div>
+    <a href="#breadcrumb">Breadcrumb</a>
     <a href="#tabs">Segmented tabs</a>
     <a href="#underline-tabs">Underline tabs</a>
     <div class="sg-nav__group">Feedback</div>
@@ -1008,6 +1020,31 @@
       <script>document.querySelectorAll('#switch [data-sg-example] .cc-switch:not([aria-readonly="true"]):not([disabled])').forEach(function(b){b.addEventListener('click',function(){var on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);var w=b.previousElementSibling;if(w)w.textContent=on?'On':'Off';});});</script>
     </section>
 
+    <section id="breadcrumb" data-sg-code>
+      <h2>Breadcrumb</h2>
+      <p>Detail pages opened from a list (Organization Profile, User Profile, Credential Record) show the list's side navigation icon, a chevron, and the current page as a gray chip. The icon goes back to the list and keeps its search, filters, sort and page. Create flows (Create new order) use the Back variant, "‹ Cancel", instead. Place either 16px under the app bar and 12px above the page title (<code>cc-page-crumb</code>).</p>
+      <div class="sg-panel" data-sg-label="Breadcrumb · detail page">
+        <nav class="cc-breadcrumb" aria-label="Breadcrumb">
+          <button type="button" class="cc-breadcrumb__home" aria-label="Organizations" title="Organizations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></button>
+          <svg class="cc-breadcrumb__sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          <span class="cc-breadcrumb__current" aria-current="page">Organization Profile</span>
+        </nav>
+      </div>
+      <div class="sg-panel" data-sg-label="Back · create flow">
+        <button type="button" class="cc-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Cancel</button>
+      </div>
+      <table class="sg-spec">
+        <thead><tr><th>Part</th><th>Class</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Wrapper</td><td><code>&lt;nav class="cc-breadcrumb" aria-label="Breadcrumb"&gt;</code></td><td>Row with a 4px gap, 28px tall.</td></tr>
+          <tr><td>Parent page</td><td><code>cc-breadcrumb__home</code></td><td>28 × 28px icon button, the same icon as the list's side navigation item; accessible name = the list's name.</td></tr>
+          <tr><td>Separator</td><td><code>cc-breadcrumb__sep</code></td><td>16px chevron, <code>aria-hidden="true"</code>.</td></tr>
+          <tr><td>Current page</td><td><code>cc-breadcrumb__current</code> + <code>aria-current="page"</code></td><td>Gray chip, plain text (not a link). The record's name is the page title below.</td></tr>
+          <tr><td>Back</td><td><code>cc-back</code></td><td>Chevron-left and "Cancel"; follows the page's unsaved-changes rule.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
     <section id="tabs" data-sg-code data-sg-states=".cc-tabs__tab" data-sg-state-list="Default,Hover,Focus">
       <h2>Segmented tabs</h2>
       <p>Switch between views of the same page or table. One 40px layout, so tabs line up with search fields and buttons in a toolbar. Table toolbars use the default look (white selected tab); page-level views use <code>cc-tabs--brand</code> (light blue selected tab). The selected tab is the one with <code>aria-pressed="true"</code>.</p>
@@ -1594,6 +1631,32 @@
   items().forEach(function(d){d.addEventListener('toggle',sync);});
   window.addEventListener('beforeprint',function(){items().forEach(function(d){d.open=true;}); sync();});
   if(location.hash&&location.hash!=='#accessibility'){var t=document.querySelector(location.hash);var d=t&&t.closest&&t.closest('.sg-acc__item'); if(d) d.open=true;}
+})();
+</script>
+<script>
+// Side navigation search: filters the section links as you type. "/" focuses it; Enter opens the first match; Esc clears.
+(function () {
+  const q = document.getElementById('sg-nav-q'); const none = document.getElementById('sg-nav-none');
+  const nav = q.closest('.sg-nav'); const links = [...nav.querySelectorAll('a[href^="#"]')];
+  const groups = [...nav.querySelectorAll('.sg-nav__group')];
+  const norm = t => t.toLowerCase().replace(/&/g, 'and').replace(/\s+/g, ' ').trim();
+  const words = new Map(links.map(a => { const sec = document.getElementById(a.getAttribute('href').slice(1)); const h = sec && sec.querySelector('h2'); return [a, norm(a.textContent + ' ' + (h ? h.textContent : ''))]; }));
+  const filter = () => {
+    const t = norm(q.value); let shown = 0;
+    links.forEach(a => { const ok = !t || words.get(a).includes(t) || norm(groupOf(a)).includes(t); a.hidden = !ok; if (ok) shown++; });
+    groups.forEach(g => { let el = g.nextElementSibling, any = false; while (el && !el.classList.contains('sg-nav__group')) { if (el.tagName === 'A' && !el.hidden) any = true; el = el.nextElementSibling; } g.hidden = !any; });
+    none.textContent = t && !shown ? 'No components match "' + q.value.trim() + '".' : '';
+  };
+  const groupOf = a => { let el = a.previousElementSibling; while (el && !el.classList.contains('sg-nav__group')) el = el.previousElementSibling; return el ? el.textContent : ''; };
+  q.addEventListener('input', filter);
+  q.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { const a = links.find(l => !l.hidden); if (a) { e.preventDefault(); a.click(); a.focus(); } }
+    if (e.key === 'Escape' && q.value) { e.preventDefault(); q.value = ''; filter(); }
+  });
+  addEventListener('keydown', e => {
+    const tag = (e.target.tagName || '').toLowerCase();
+    if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey && !['input', 'textarea', 'select'].includes(tag) && !e.target.isContentEditable) { e.preventDefault(); q.focus(); }
+  });
 })();
 </script>
 </body>
