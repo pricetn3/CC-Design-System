@@ -28,6 +28,7 @@
   .sg-nav__none { margin: var(--space-2) var(--space-2) 0; font: var(--fw-regular) var(--text-sm-size)/var(--text-sm-lh) var(--font-body); color: var(--gray-600); }
   .sg-nav__none:empty { display: none; }
   .sg-nav [hidden] { display: none !important; }
+  .sg-hov.cc-badge--link::before { opacity: 0.08; }
   .sg-nav a:hover { background: var(--gray-100); color: var(--gray-900); }
   .sg-nav a[aria-current="true"] { background: var(--blue-50); color: var(--blue-700); }
   .sg-nav a:focus-visible { outline: none; box-shadow: var(--ring-focus); }
@@ -1121,6 +1122,14 @@
         <span class="cc-badge cc-badge--square cc-badge--warning">On hold</span>
         <span class="cc-badge cc-badge--square cc-badge--error">Denied</span>
       </div>
+      <div class="sg-panel sg-row" data-sg-label="Clickable (cc-badge--link) · resting · hover · focus">
+        <a href="#badges" class="cc-badge cc-badge--warning cc-badge--link" aria-label="Set up Paper Authentication for Baldwin-Wallace University">Needs setup<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+        <a href="#badges" class="cc-badge cc-badge--warning cc-badge--link sg-hov" tabindex="-1" aria-hidden="true">Needs setup<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+        <a href="#badges" class="cc-badge cc-badge--warning cc-badge--link" style="box-shadow:var(--ring-focus);" tabindex="-1" aria-hidden="true">Needs setup<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+        <a href="#badges" class="cc-badge cc-badge--error cc-badge--link">On hold<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+        <a href="#badges" class="cc-badge cc-badge--brand cc-badge--link">3 updates<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+      </div>
+      <p>Only make a badge clickable when it leads to the one place that fixes or explains it (for example, Needs setup opens the setting). Add the chevron; the fill gets darker on hover in every color; it's 24px tall and a real link or button with the focus ring. In a clickable row, it stops the row click.</p>
     </section>
 
     <section id="featured-icons" data-sg-code>
