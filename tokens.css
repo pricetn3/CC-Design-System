@@ -59,6 +59,7 @@
   --warning-700:        rgb(181, 71, 8);
 
   --error-50:           rgb(254, 243, 242);
+  --error-100:          rgb(254, 228, 226);   /* error featured-icon fill, inside an error-50 ring (decorative) */
   --error-200:          rgb(254, 205, 202);
   --error-500:          rgb(240, 68, 56);
   --error-600:          rgb(217, 45, 32);
