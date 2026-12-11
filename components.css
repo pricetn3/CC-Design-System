@@ -668,8 +668,9 @@ tr.cc-key-open:focus-visible > td { box-shadow: inset 0 2px 0 var(--blue-600), i
 [role="listbox"] [role="option"]:hover:not([aria-disabled="true"]):not(:disabled) { background: var(--overlay-hover); }
 button[aria-haspopup]:hover > .lucide-chevron-down { color: var(--gray-700); }
 /* Icons in controls: every icon-only button (flat icon buttons, the date calendar button, remove X, icon-only secondary buttons) rests at gray-500 (4.56:1, above the 3:1 icons need) and turns gray-900 on hover with the --overlay-hover tint. Dropdown chevrons rest at gray-500 and darken to gray-700 when their button is hovered. */
-:is(.cc-btn--secondary, .cc-btn--tertiary)[aria-label] > svg:only-child, :is(.cc-btn--secondary, .cc-btn--tertiary)[aria-label] > .lucide:only-child { color: var(--gray-500); }
-:is(.cc-btn--secondary, .cc-btn--tertiary)[aria-label]:hover > svg:only-child, :is(.cc-btn--secondary, .cc-btn--tertiary)[aria-label]:hover > .lucide:only-child { color: var(--gray-900); }
+/* 2026-12-11: these skip disabled buttons, so an icon-only button that's turned off (disabled or aria-disabled) shows the disabled gray-300 icon like every other button, instead of looking ready to click. */
+:is(.cc-btn--secondary, .cc-btn--tertiary)[aria-label]:not(:disabled):not([aria-disabled="true"]) > svg:only-child, :is(.cc-btn--secondary, .cc-btn--tertiary)[aria-label]:not(:disabled):not([aria-disabled="true"]) > .lucide:only-child { color: var(--gray-500); }
+:is(.cc-btn--secondary, .cc-btn--tertiary)[aria-label]:not(:disabled):not([aria-disabled="true"]):hover > svg:only-child, :is(.cc-btn--secondary, .cc-btn--tertiary)[aria-label]:not(:disabled):not([aria-disabled="true"]):hover > .lucide:only-child { color: var(--gray-900); }
 
 /* Sortable table header (every table): the header text is a button. Click cycles ascending, descending, then back to unsorted.
    Put aria-sort on the th ("ascending", "descending" or "none"). The th has no padding of its own; the button carries it, so the whole cell is the target. */
@@ -704,6 +705,12 @@ th:first-child > .cc-th-sort { padding-left: var(--space-5); }
 @keyframes cc-skel { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
 .cc-skel { display: block; max-width: 100%; height: 12px; border-radius: var(--radius-full); background: linear-gradient(90deg, var(--gray-100) 25%, var(--gray-200) 37%, var(--gray-100) 63%); background-size: 400% 100%; animation: cc-skel 1.4s ease infinite; }
 .cc-skel--title { height: 16px; }
+/* 2026-12-11: skeletons match the shape of what's coming. Badge columns get a badge-sized block (24px tall; add .cc-skel--square for square badges);
+   paired values (an ID beside a name) get two bars in a .cc-skel-pair. Give each a width, as with plain bars. */
+.cc-skel--badge { height: 24px; }
+.cc-skel--square { border-radius: var(--radius-sm); }
+.cc-skel-pair { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.cc-skel-pair > .cc-skel { flex: none; }
 .cc-table-loading { position: relative; }
 @keyframes cc-progress { 0% { left: -40%; } 100% { left: 100%; } }
 .cc-table-progress { position: absolute; top: 0; left: 0; right: 0; z-index: 2; height: 3px; overflow: hidden; background: var(--blue-100); pointer-events: none; }
