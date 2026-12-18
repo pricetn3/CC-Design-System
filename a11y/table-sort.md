@@ -14,7 +14,10 @@
 **Keyboard**
 
 - Sort headers are `<button>`s inside the `th`; Enter or Space sorts.
-- Row actions are xs icon buttons in a fixed column, so Tab order goes row by row.
+- **Rows are one Tab stop** (decided 12/18/2026, first used on the Student Store records table; use it on every table whose rows have links or buttons). Tab enters the rows once, on the current row (the last one used, else the first). Up and Down move to the same column in the next or previous row; Home and End go to the first or last loaded row. Tab moves through that row's links and buttons, then leaves the table. Without this, a 100-row table with 9 controls a row is about 900 Tab presses (2.1.1, 2.4.3).
+- Build it with a roving tabindex: the current row's links and buttons have `tabindex="0"`, every other row's have `tabindex="-1"`. Focusing or clicking a control makes its row current. Arrow keys do nothing while focus is in a text field, or with Alt, Ctrl, Cmd or Shift held.
+- Coming back from a row's detail page puts focus on that row's link (2.4.3).
+- There's no visible hint on the page. Screen reader users get the instructions from a `cc-sr-only` description tied to the `<table>` with `aria-describedby`: "Up and Down arrows move between records. Tab moves through a record's links and buttons."
 - When the table is wider than the screen, its scroll wrapper is focusable (`tabindex="0"`) so keyboard users can scroll it (2.1.1). Tables are exempt from reflow (1.4.10), the rest of the page isn't.
 
 **Screen readers**
@@ -26,6 +29,7 @@
 **Don't**
 
 - Don't make a whole row clickable without a real link in it; put the link on the order number.
+- Don't leave every link and button in every row as its own Tab stop; use the row pattern above.
 
 ### Accessible code
 
